@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Product Listing &amp; Advanced Search — Ghar Ka Bazar</title>
+  <title>Ghar Ka Bazar — हर घर की पसंद, एक ही बाज़ार!</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -115,7 +115,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <body class="bg-surface-secondary text-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- Top Announcement Bar (Shell Parity) -->
+    <!-- Top Announcement Bar -->
     <div class="bg-deep-blue text-on-deep-blue py-2 px-gutter-lg lg:px-page-margin">
       <div class="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-4">
@@ -128,8 +128,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </span>
         </div>
         <div class="flex items-center gap-4">
-          <a href="../home/GharKaBazarHome.html#flash-deals" class="font-label text-label-md text-on-deep-blue hover:text-premium-accent transition-colors duration-state-change" data-design-text-token="label-md">Today&#39;s Deals</a>
-          <a href="../home/GharKaBazarHome.html#seller-cta" class="font-label text-label-md text-on-deep-blue hover:text-premium-accent transition-colors duration-state-change" data-design-text-token="label-md">Become a Seller</a>
+          <a href="#flash-deals" class="font-label text-label-md text-on-deep-blue hover:text-premium-accent transition-colors duration-state-change" data-design-text-token="label-md">Today&#39;s Deals</a>
+          <a href="#seller-cta" class="font-label text-label-md text-on-deep-blue hover:text-premium-accent transition-colors duration-state-change" data-design-text-token="label-md">Become a Seller</a>
           <span class="hidden sm:inline-flex items-center gap-1 font-body text-body-sm text-secondary-blue" data-design-text-token="body-sm">
             <span class="material-symbols-outlined text-sm" aria-hidden="true">support_agent</span>
             <span>+91 1800-120-4500</span>
@@ -138,11 +138,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </div>
 
-    <!-- Main Sticky Header (Shell Parity) -->
+    <!-- Main Sticky Header -->
     <header class="bg-surface border-b border-outline sticky top-0 z-40">
       <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-3 flex flex-wrap items-center justify-between gap-4">
         <!-- Brand Logo -->
-        <a href="../home/GharKaBazarHome.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <a href="#" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
           <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M3 10.5L12 3L21 10.5V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
@@ -170,7 +170,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="pl-3.5 text-on-surface-secondary" aria-hidden="true">
               <span class="material-symbols-outlined text-xl">search</span>
             </span>
-            <input id="marketplace-search" type="search" placeholder="Search smartphones, laptops, kurtas, groceries..." autocomplete="off" class="w-full border-0 bg-transparent px-3 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:ring-0 focus:outline-none">
+            <input id="marketplace-search" type="search" placeholder="Search smartphones, kurtas, kitchenware, groceries..." autocomplete="off" class="w-full border-0 bg-transparent px-3 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:ring-0 focus:outline-none">
             <button id="voice-search-btn" type="button" aria-label="Voice search" class="px-2.5 py-2 text-on-surface-secondary hover:text-primary transition-colors duration-state-change">
               <span class="material-symbols-outlined text-xl" aria-hidden="true">mic</span>
             </button>
@@ -180,18 +180,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <!-- Live Search Suggestions Dropdown -->
           <div id="search-suggestions" hidden class="absolute left-0 right-0 top-full mt-1.5 rounded-md bg-surface border border-outline shadow-lg z-50 p-2 flex flex-col gap-1">
-            <div class="px-3 py-1 font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Matching Products &amp; Brands</div>
+            <div class="px-3 py-1 font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Popular &amp; Matching Products</div>
             <div id="search-suggestions-list" class="flex flex-col gap-1"></div>
           </div>
         </div>
 
         <!-- Global Header Actions -->
         <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Language Toggle -->
           <button id="lang-toggle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-outline bg-surface hover:bg-secondary-blue text-on-surface font-label text-label-md transition-colors duration-state-change">
             <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">translate</span>
             <span id="lang-label" data-design-text-token="label-md">EN / हिं</span>
           </button>
 
+          <!-- Wishlist -->
           <button id="wishlist-btn" type="button" aria-label="Wishlist" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline hover:bg-secondary-blue text-on-surface transition-colors duration-state-change">
             <span class="material-symbols-outlined text-xl" aria-hidden="true">favorite</span>
             <span id="wishlist-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
@@ -199,16 +201,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </span>
           </button>
 
+          <!-- Notifications -->
           <button id="notifications-btn" type="button" aria-label="Notifications" class="relative hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline hover:bg-secondary-blue text-on-surface transition-colors duration-state-change">
             <span class="material-symbols-outlined text-xl" aria-hidden="true">notifications</span>
             <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-1.5 right-2 inline-block w-2.5 h-2.5 rounded-full bg-error"></span>
           </button>
 
-          <button id="account-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded border border-outline bg-surface hover:bg-secondary-blue text-on-surface font-label text-label-md transition-colors duration-state-change">
+          <!-- Account -->
+          <a id="account-btn" href="../account/GharKaBazarCustomerDashboard.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded border border-outline bg-surface hover:bg-secondary-blue text-on-surface font-label text-label-md transition-colors duration-state-change">
             <span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">person</span>
             <span data-design-text-token="label-md">Account</span>
-          </button>
+          </a>
 
+          <!-- Cart Trigger -->
           <button id="open-cart-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="relative inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-deep-blue transition-colors duration-state-change">
             <span class="material-symbols-outlined text-lg" aria-hidden="true">shopping_cart</span>
             <span data-design-text-token="label-lg">Cart</span>
@@ -230,9 +235,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="button" data-cat="electronics" class="cat-nav-btn shrink-0 px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
             <span data-design-text-token="label-md">Electronics</span>
           </button>
-          <button type="button" data-cat="computers" class="cat-nav-btn shrink-0 px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
-            <span data-design-text-token="label-md">Computers &amp; Laptops</span>
-          </button>
           <button type="button" data-cat="fashion" class="cat-nav-btn shrink-0 px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
             <span data-design-text-token="label-md">Fashion</span>
           </button>
@@ -242,6 +244,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="button" data-cat="grocery" class="cat-nav-btn shrink-0 px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
             <span data-design-text-token="label-md">Grocery &amp; Daily Needs</span>
           </button>
+          <button type="button" data-cat="beauty" class="cat-nav-btn shrink-0 px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Beauty &amp; Wellness</span>
+          </button>
           <button type="button" data-cat="appliances" class="cat-nav-btn shrink-0 px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
             <span data-design-text-token="label-md">Appliances</span>
           </button>
@@ -249,228 +254,284 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </nav>
     </header>
 
-    <!-- Main Product Listing & Advanced Search Workspace -->
-    <main class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl flex flex-col gap-5">
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl flex flex-col gap-section-sm lg:gap-section-lg">
 
-      <!-- Breadcrumb & Results Summary Header -->
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-col gap-1">
-          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-body text-body-sm text-on-surface-secondary">
-            <a href="../home/GharKaBazarHome.html" class="hover:text-deep-blue" data-design-text-token="body-sm">Home</a>
-            <span aria-hidden="true">/</span>
-            <span class="text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Product Discovery</span>
-          </nav>
-          <h1 id="listing-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
-            All Marketplace Products
-          </h1>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button id="mobile-filter-toggle" type="button" class="lg:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface border border-outline font-label text-label-md text-on-surface hover:border-primary">
-            <span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">tune</span>
-            <span data-design-text-token="label-md">Filters</span>
-          </button>
-          <span id="results-count-label" class="font-body text-body-md text-on-surface-secondary tabular-nums" data-design-text-token="body-md">
-            Showing 10 of 10 products
-          </span>
-        </div>
-      </div>
-
-      <!-- Two-Column Layout: Left Filter Sidebar + Right Product Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-        <!-- Left Sidebar: Advanced Filters -->
-        <aside id="filters-sidebar" aria-label="Product filters" class="hidden lg:block lg:col-span-3 rounded-lg bg-surface border border-outline p-5 flex flex-col gap-5">
-          <div class="flex items-center justify-between border-b border-outline pb-3">
-            <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">filter_list</span>
-              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Filters</h2>
+      <!-- Section 1: Hero Banner Carousel -->
+      <section aria-label="Promotional campaigns" class="relative rounded-lg overflow-hidden border border-outline bg-deep-blue">
+        <div id="hero-slide-0" class="hero-slide relative min-h-[340px] lg:min-h-[400px] flex items-center">
+          <img src="images/image_1.png" alt="Ghar Ka Bazar Mega Shopping Sale on smartphones, audio, and smartwatches" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-r from-deep-blue via-deep-blue/90 to-transparent"></div>
+          <div class="relative z-10 p-6 sm:p-10 lg:p-12 max-w-xl flex flex-col items-start gap-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-premium-accent text-on-premium-accent font-label text-label-md" data-design-text-token="label-md">
+              MEGA SHOPPING SALE • UP TO 60% OFF
+            </span>
+            <h1 id="hero-title-0" class="font-display text-display-lg-mobile lg:text-display-lg text-on-deep-blue text-balance" data-design-text-token="display-lg">
+              Upgrade Your Home &amp; Tech Today
+            </h1>
+            <p id="hero-desc-0" class="font-body text-body-lg text-secondary-blue text-pretty" data-design-text-token="body-lg">
+              Extra 10% instant bank discount on UPI &amp; RuPay cards, plus no-cost EMI across 70,000+ verified Indian products.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#flash-deals" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-surface hover:text-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Shop Mega Sale</span>
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+              <span class="font-label text-label-md text-secondary-blue" data-design-text-token="label-md">Ends Dec 24 • Code: GHAR10</span>
             </div>
-            <button id="clear-all-filters" type="button" class="font-label text-label-md text-deep-blue hover:text-primary" data-design-text-token="label-md">
-              Clear All
+          </div>
+        </div>
+
+        <div id="hero-slide-1" hidden class="hero-slide relative min-h-[340px] lg:min-h-[400px] flex items-center">
+          <img src="images/image_2.png" alt="Ghar Ka Bazar Fashion Carnival featuring ethnic kurtas, footwear, and accessories" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-r from-deep-blue via-deep-blue/90 to-transparent"></div>
+          <div class="relative z-10 p-6 sm:p-10 lg:p-12 max-w-xl flex flex-col items-start gap-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-premium-accent text-on-premium-accent font-label text-label-md" data-design-text-token="label-md">
+              FASHION CARNIVAL • MIN 40% OFF
+            </span>
+            <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-on-deep-blue text-balance" data-design-text-token="display-lg">
+              Festive Ethnic &amp; Everyday Styles
+            </h2>
+            <p class="font-body text-body-lg text-secondary-blue text-pretty" data-design-text-token="body-lg">
+              Curated collections from top Indian artisans and national brands with 7-day easy doorstep exchanges.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#collections-section" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-surface hover:text-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Explore Fashion</span>
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Controls -->
+        <button id="hero-prev" type="button" aria-label="Previous campaign" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-surface text-on-surface border border-outline flex items-center justify-center hover:bg-secondary-blue transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">chevron_left</span>
+        </button>
+        <button id="hero-next" type="button" aria-label="Next campaign" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-surface text-on-surface border border-outline flex items-center justify-center hover:bg-secondary-blue transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">chevron_right</span>
+        </button>
+        <div class="absolute bottom-4 right-6 z-20 flex items-center gap-2">
+          <button type="button" data-slide="0" aria-label="Slide 1" class="hero-dot w-6 h-2 rounded-full bg-premium-accent transition-all duration-state-change"></button>
+          <button type="button" data-slide="1" aria-label="Slide 2" class="hero-dot w-2 h-2 rounded-full bg-surface/60 transition-all duration-state-change"></button>
+        </div>
+      </section>
+
+      <!-- Section 2: Category Shortcuts -->
+      <section aria-label="Shop by category shortcuts" class="flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Explore Categories</h2>
+          <a href="#collections-section" class="font-label text-label-md text-deep-blue hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">All Categories</a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+          <button type="button" data-cat-shortcut="mobiles" class="cat-shortcut-card rounded-md bg-surface border border-outline p-3.5 flex flex-col items-center text-center gap-2 hover:border-primary hover:shadow-sm transition-all duration-state-change">
+            <div class="w-12 h-12 rounded-full bg-secondary-blue text-on-secondary-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl" aria-hidden="true">smartphone</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mobiles</span>
+            <span class="font-body text-body-sm text-on-surface-secondary tabular-nums" data-design-text-token="body-sm">1,420 items</span>
+          </button>
+          <button type="button" data-cat-shortcut="electronics" class="cat-shortcut-card rounded-md bg-surface border border-outline p-3.5 flex flex-col items-center text-center gap-2 hover:border-primary hover:shadow-sm transition-all duration-state-change">
+            <div class="w-12 h-12 rounded-full bg-secondary-blue text-on-secondary-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl" aria-hidden="true">headphones</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Electronics</span>
+            <span class="font-body text-body-sm text-on-surface-secondary tabular-nums" data-design-text-token="body-sm">3,850 items</span>
+          </button>
+          <button type="button" data-cat-shortcut="fashion" class="cat-shortcut-card rounded-md bg-surface border border-outline p-3.5 flex flex-col items-center text-center gap-2 hover:border-primary hover:shadow-sm transition-all duration-state-change">
+            <div class="w-12 h-12 rounded-full bg-secondary-blue text-on-secondary-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl" aria-hidden="true">checkroom</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Fashion</span>
+            <span class="font-body text-body-sm text-on-surface-secondary tabular-nums" data-design-text-token="body-sm">9,200 items</span>
+          </button>
+          <button type="button" data-cat-shortcut="home" class="cat-shortcut-card rounded-md bg-surface border border-outline p-3.5 flex flex-col items-center text-center gap-2 hover:border-primary hover:shadow-sm transition-all duration-state-change">
+            <div class="w-12 h-12 rounded-full bg-secondary-blue text-on-secondary-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl" aria-hidden="true">blender</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kitchen</span>
+            <span class="font-body text-body-sm text-on-surface-secondary tabular-nums" data-design-text-token="body-sm">2,640 items</span>
+          </button>
+          <button type="button" data-cat-shortcut="grocery" class="cat-shortcut-card rounded-md bg-surface border border-outline p-3.5 flex flex-col items-center text-center gap-2 hover:border-primary hover:shadow-sm transition-all duration-state-change">
+            <div class="w-12 h-12 rounded-full bg-secondary-blue text-on-secondary-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl" aria-hidden="true">shopping_basket</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Grocery</span>
+            <span class="font-body text-body-sm text-on-surface-secondary tabular-nums" data-design-text-token="body-sm">4,100 items</span>
+          </button>
+          <button type="button" data-cat-shortcut="beauty" class="cat-shortcut-card rounded-md bg-surface border border-outline p-3.5 flex flex-col items-center text-center gap-2 hover:border-primary hover:shadow-sm transition-all duration-state-change">
+            <div class="w-12 h-12 rounded-full bg-secondary-blue text-on-secondary-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl" aria-hidden="true">spa</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Beauty</span>
+            <span class="font-body text-body-sm text-on-surface-secondary tabular-nums" data-design-text-token="body-sm">1,980 items</span>
+          </button>
+          <button type="button" data-cat-shortcut="appliances" class="cat-shortcut-card rounded-md bg-surface border border-outline p-3.5 flex flex-col items-center text-center gap-2 hover:border-primary hover:shadow-sm transition-all duration-state-change">
+            <div class="w-12 h-12 rounded-full bg-secondary-blue text-on-secondary-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl" aria-hidden="true">kitchen</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Appliances</span>
+            <span class="font-body text-body-sm text-on-surface-secondary tabular-nums" data-design-text-token="body-sm">890 items</span>
+          </button>
+          <button type="button" data-cat-shortcut="all" class="cat-shortcut-card rounded-md bg-surface border border-outline p-3.5 flex flex-col items-center text-center gap-2 hover:border-primary hover:shadow-sm transition-all duration-state-change">
+            <div class="w-12 h-12 rounded-full bg-secondary-blue text-on-secondary-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl" aria-hidden="true">card_giftcard</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Gifts</span>
+            <span class="font-body text-body-sm text-on-surface-secondary tabular-nums" data-design-text-token="body-sm">1,150 items</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 3: Flash Deals with Live Countdown -->
+      <section id="flash-deals" class="rounded-lg bg-surface border border-outline p-5 lg:p-6 flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-outline pb-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-error-container text-on-error-container font-label text-label-md" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">bolt</span>
+              <span>FLASH DEALS</span>
+            </span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Lightning Offers Ending Soon</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Ends in</span>
+            <div id="flash-timer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-deep-blue text-on-deep-blue font-label text-label-md tabular-nums" data-design-text-token="label-md">
+              <span id="timer-hours">04</span>:<span id="timer-mins">38</span>:<span id="timer-secs">19</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="flash-deals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <!-- Rendered by script from live product catalog -->
+        </div>
+      </section>
+
+      <!-- Section 4 & 5: Trending, Best Sellers & Recommended Tabs -->
+      <section id="collections-section" class="flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Curated Marketplace Picks</h2>
+            <p class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Real-time top performers from verified Indian sellers.</p>
+          </div>
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Marketplace collections" class="flex flex-wrap items-center gap-2">
+              <button role="tab" data-collection="trending" aria-selected="true" class="collection-tab px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Trending Now</span>
+              </button>
+              <button role="tab" data-collection="bestsellers" aria-selected="false" class="collection-tab px-4 py-2 rounded-full bg-surface text-on-surface-secondary border border-outline hover:bg-secondary-blue hover:text-on-secondary-blue font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Best Sellers</span>
+              </button>
+              <button role="tab" data-collection="recommended" aria-selected="false" class="collection-tab px-4 py-2 rounded-full bg-surface text-on-surface-secondary border border-outline hover:bg-secondary-blue hover:text-on-secondary-blue font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Recommended</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="active-filter-banner" hidden class="flex items-center justify-between px-4 py-2.5 rounded bg-secondary-blue text-on-secondary-blue">
+          <span id="active-filter-text" class="font-label text-label-md" data-design-text-token="label-md">Showing category</span>
+          <button id="clear-filter-btn" type="button" class="font-label text-label-md underline hover:text-primary" data-design-text-token="label-md">Show All</button>
+        </div>
+
+        <div id="collections-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <!-- Rendered by script -->
+        </div>
+      </section>
+
+      <!-- Section 6: Top Brands & Seller CTA -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+        <div class="lg:col-span-2 rounded-lg bg-surface border border-outline p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Top Indian &amp; Global Brands</h2>
+            <span class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">100% Authentic Warranty</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <button type="button" data-brand="boAt" class="brand-filter-btn rounded bg-surface-secondary border border-outline p-3.5 text-left hover:border-primary transition-colors duration-state-change">
+              <div class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">boAt Lifestyle</div>
+              <div class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Up to 65% OFF Audio</div>
+            </button>
+            <button type="button" data-brand="Samsung" class="brand-filter-btn rounded bg-surface-secondary border border-outline p-3.5 text-left hover:border-primary transition-colors duration-state-change">
+              <div class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Samsung India</div>
+              <div class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Galaxy 5G &amp; Smart TVs</div>
+            </button>
+            <button type="button" data-brand="Prestige" class="brand-filter-btn rounded bg-surface-secondary border border-outline p-3.5 text-left hover:border-primary transition-colors duration-state-change">
+              <div class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">TTK Prestige</div>
+              <div class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Kitchen &amp; Appliances</div>
+            </button>
+            <button type="button" data-brand="Fabindia" class="brand-filter-btn rounded bg-surface-secondary border border-outline p-3.5 text-left hover:border-primary transition-colors duration-state-change">
+              <div class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Fabindia</div>
+              <div class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Handcrafted Ethnic Wear</div>
+            </button>
+            <button type="button" data-brand="Campus" class="brand-filter-btn rounded bg-surface-secondary border border-outline p-3.5 text-left hover:border-primary transition-colors duration-state-change">
+              <div class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Campus Active</div>
+              <div class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Footwear Starting ₹899</div>
+            </button>
+            <button type="button" data-brand="Tata" class="brand-filter-btn rounded bg-surface-secondary border border-outline p-3.5 text-left hover:border-primary transition-colors duration-state-change">
+              <div class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Tata Sampann</div>
+              <div class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Daily Pantry Staples</div>
             </button>
           </div>
-
-          <!-- Category Filter -->
-          <div class="flex flex-col gap-2.5 border-b border-outline pb-4">
-            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Category</h3>
-            <div class="flex flex-col gap-2">
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="radio" name="filter-category" value="all" checked class="text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">All Categories</span>
-              </label>
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="radio" name="filter-category" value="mobiles" class="text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Mobiles &amp; Tablets</span>
-              </label>
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="radio" name="filter-category" value="electronics" class="text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Electronics &amp; TVs</span>
-              </label>
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="radio" name="filter-category" value="computers" class="text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Computers &amp; Laptops</span>
-              </label>
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="radio" name="filter-category" value="fashion" class="text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Fashion &amp; Footwear</span>
-              </label>
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="radio" name="filter-category" value="home" class="text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Home &amp; Kitchen</span>
-              </label>
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="radio" name="filter-category" value="appliances" class="text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Appliances</span>
-              </label>
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="radio" name="filter-category" value="grocery" class="text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Grocery &amp; Daily Needs</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- Price Range Slider -->
-          <div class="flex flex-col gap-2.5 border-b border-outline pb-4">
-            <div class="flex items-center justify-between">
-              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Max Price</h3>
-              <span id="price-range-value" class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">Up to ₹60,000</span>
-            </div>
-            <input id="price-range-slider" type="range" min="1000" max="60000" step="500" value="60000" class="w-full accent-primary cursor-pointer">
-            <div class="flex items-center justify-between font-body text-body-sm text-on-surface-secondary tabular-nums">
-              <span>₹1,000</span>
-              <span>₹60,000</span>
-            </div>
-          </div>
-
-          <!-- Brand Filter -->
-          <div class="flex flex-col gap-2.5 border-b border-outline pb-4">
-            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Brand</h3>
-            <div class="flex flex-col gap-2">
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="checkbox" value="Samsung" class="brand-checkbox rounded text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Samsung</span>
-              </label>
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="checkbox" value="boAt" class="brand-checkbox rounded text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">boAt</span>
-              </label>
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="checkbox" value="Lenovo" class="brand-checkbox rounded text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Lenovo</span>
-              </label>
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="checkbox" value="Prestige" class="brand-checkbox rounded text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Prestige</span>
-              </label>
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="checkbox" value="Fabindia" class="brand-checkbox rounded text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Fabindia</span>
-              </label>
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="checkbox" value="Campus" class="brand-checkbox rounded text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Campus</span>
-              </label>
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="checkbox" value="Tata" class="brand-checkbox rounded text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Tata Sampann</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- Customer Rating -->
-          <div class="flex flex-col gap-2.5 border-b border-outline pb-4">
-            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Customer Rating</h3>
-            <div class="flex flex-col gap-2">
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="radio" name="filter-rating" value="0" checked class="text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Any Rating</span>
-              </label>
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="radio" name="filter-rating" value="4.5" class="text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">4.5★ &amp; above</span>
-              </label>
-              <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                <input type="radio" name="filter-rating" value="4.0" class="text-primary focus:ring-primary">
-                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">4.0★ &amp; above</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- Discount & Delivery -->
-          <div class="flex flex-col gap-2.5">
-            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Offers &amp; Delivery</h3>
-            <label class="inline-flex items-center gap-2.5 cursor-pointer">
-              <input id="filter-discount-40" type="checkbox" class="rounded text-primary focus:ring-primary">
-              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">40% OFF or more</span>
-            </label>
-            <label class="inline-flex items-center gap-2.5 cursor-pointer">
-              <input id="filter-express" type="checkbox" class="rounded text-primary focus:ring-primary">
-              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Express 1-Day Delivery</span>
-            </label>
-            <label class="inline-flex items-center gap-2.5 cursor-pointer">
-              <input id="filter-cod" type="checkbox" class="rounded text-primary focus:ring-primary">
-              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cash on Delivery Eligible</span>
-            </label>
-          </div>
-        </aside>
-
-        <!-- Right Column: Sort Bar, Active Chips, Product Grid -->
-        <div class="lg:col-span-9 flex flex-col gap-4">
-
-          <!-- Sort & View Bar -->
-          <div class="rounded-lg bg-surface border border-outline p-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-label text-label-md text-on-surface-secondary" data-design-text-token="label-md">Sort by:</span>
-              <button type="button" data-sort="relevance" class="sort-btn px-3 py-1.5 rounded-full bg-secondary-blue text-on-secondary-blue font-label text-label-md transition-colors duration-state-change">
-                <span data-design-text-token="label-md">Relevance</span>
-              </button>
-              <button type="button" data-sort="popularity" class="sort-btn px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary font-label text-label-md transition-colors duration-state-change">
-                <span data-design-text-token="label-md">Popularity</span>
-              </button>
-              <button type="button" data-sort="price-asc" class="sort-btn px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary font-label text-label-md transition-colors duration-state-change">
-                <span data-design-text-token="label-md">Price: Low to High</span>
-              </button>
-              <button type="button" data-sort="price-desc" class="sort-btn px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary font-label text-label-md transition-colors duration-state-change">
-                <span data-design-text-token="label-md">Price: High to Low</span>
-              </button>
-              <button type="button" data-sort="rating" class="sort-btn px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary font-label text-label-md transition-colors duration-state-change">
-                <span data-design-text-token="label-md">Best Rated</span>
-              </button>
-              <button type="button" data-sort="discount" class="sort-btn px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary font-label text-label-md transition-colors duration-state-change">
-                <span data-design-text-token="label-md">Highest Discount</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Active Filter Chips Bar -->
-          <div id="active-chips-bar" hidden class="flex flex-wrap items-center gap-2">
-            <!-- Populated dynamically -->
-          </div>
-
-          <!-- Compare Tray (Visible when >= 1 product selected for comparison) -->
-          <div id="compare-tray" hidden class="rounded-lg bg-deep-blue text-on-deep-blue p-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-lg text-premium-accent" aria-hidden="true">compare_arrows</span>
-              <span id="compare-count-text" class="font-label text-label-md" data-design-text-token="label-md">0 products selected to compare (max 4)</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <button id="clear-compare-btn" type="button" class="px-3 py-1.5 rounded bg-surface/10 text-on-deep-blue font-label text-label-sm hover:bg-surface/20">Clear</button>
-              <button id="open-compare-modal" type="button" class="px-4 py-1.5 rounded bg-premium-accent text-on-premium-accent font-label text-label-md hover:bg-surface hover:text-on-surface transition-colors duration-state-change">Compare Now</button>
-            </div>
-          </div>
-
-          <!-- Product Results Grid -->
-          <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch">
-            <!-- Rendered dynamically -->
-          </div>
-
         </div>
-      </div>
+
+        <!-- Seller Onboarding Card -->
+        <div id="seller-cta" class="rounded-lg bg-deep-blue text-on-deep-blue p-6 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <span class="inline-flex self-start px-2.5 py-0.5 rounded-sm bg-premium-accent text-on-premium-accent font-label text-label-sm" data-design-text-token="label-sm">SELLER PORTAL</span>
+            <h2 class="font-headline text-headline-md text-on-deep-blue" data-design-text-token="headline-md">Sell to Crores of Indian Homes</h2>
+            <p class="font-body text-body-md text-secondary-blue" data-design-text-token="body-md">
+              0% commission for your first 30 days, fast 7-day settlements, and pan-India logistics via Shiprocket &amp; Delhivery.
+            </p>
+          </div>
+          <button id="seller-register-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-surface hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Register as Seller</span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">storefront</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 7: Customer Trust Strip -->
+      <section aria-label="Marketplace trust promises" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        <div class="rounded-md bg-surface border border-outline p-4 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-full bg-secondary-blue text-on-secondary-blue flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">lock</span>
+          </div>
+          <div>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">100% Secure Payments</h3>
+            <p class="font-body text-body-sm text-on-surface-secondary mt-0.5 text-pretty" data-design-text-token="body-sm">UPI, RuPay, Cards, NetBanking &amp; COD</p>
+          </div>
+        </div>
+        <div class="rounded-md bg-surface border border-outline p-4 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-full bg-secondary-blue text-on-secondary-blue flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">verified_user</span>
+          </div>
+          <div>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Verified Indian Sellers</h3>
+            <p class="font-body text-body-sm text-on-surface-secondary mt-0.5 text-pretty" data-design-text-token="body-sm">Strict GST &amp; KYC quality checks</p>
+          </div>
+        </div>
+        <div class="rounded-md bg-surface border border-outline p-4 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-full bg-secondary-blue text-on-secondary-blue flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">assignment_return</span>
+          </div>
+          <div>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">7-Day Easy Returns</h3>
+            <p class="font-body text-body-sm text-on-surface-secondary mt-0.5 text-pretty" data-design-text-token="body-sm">Hassle-free doorstep pickup &amp; refunds</p>
+          </div>
+        </div>
+        <div class="rounded-md bg-surface border border-outline p-4 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-full bg-secondary-blue text-on-secondary-blue flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">local_shipping</span>
+          </div>
+          <div>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pan-India Tracking</h3>
+            <p class="font-body text-body-sm text-on-surface-secondary mt-0.5 text-pretty" data-design-text-token="body-sm">Live updates across 19,000+ PIN codes</p>
+          </div>
+        </div>
+      </section>
 
     </main>
 
-    <!-- Footer (Shell Parity) -->
+    <!-- Footer -->
     <footer class="bg-deep-blue text-on-deep-blue mt-auto">
       <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         <div class="flex flex-col gap-3">
@@ -482,8 +543,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex flex-col gap-2">
           <h3 class="font-title text-title-md text-on-deep-blue mb-1" data-design-text-token="title-md">Marketplace</h3>
-          <a href="../home/GharKaBazarHome.html" class="font-body text-body-sm text-secondary-blue hover:text-on-deep-blue" data-design-text-token="body-sm">About Ghar Ka Bazar</a>
-          <a href="../home/GharKaBazarHome.html#seller-cta" class="font-body text-body-sm text-secondary-blue hover:text-on-deep-blue" data-design-text-token="body-sm">Sell on Ghar Ka Bazar</a>
+          <a href="#" class="font-body text-body-sm text-secondary-blue hover:text-on-deep-blue" data-design-text-token="body-sm">About Ghar Ka Bazar</a>
+          <a href="#seller-cta" class="font-body text-body-sm text-secondary-blue hover:text-on-deep-blue" data-design-text-token="body-sm">Sell on Ghar Ka Bazar</a>
           <a href="#" class="font-body text-body-sm text-secondary-blue hover:text-on-deep-blue" data-design-text-token="body-sm">Careers</a>
           <a href="#" class="font-body text-body-sm text-secondary-blue hover:text-on-deep-blue" data-design-text-token="body-sm">Help Center &amp; FAQs</a>
         </div>
@@ -517,20 +578,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <!-- Product Comparison Modal -->
-  <div id="compare-modal-backdrop" hidden class="fixed inset-0 bg-on-surface/50 z-50 flex items-center justify-center p-4">
-    <div class="w-full max-w-4xl rounded-lg bg-surface border border-outline p-5 shadow-xl flex flex-col gap-4 max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
-      <div class="flex items-center justify-between border-b border-outline pb-3">
-        <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Compare Products Side-by-Side</h2>
-        <button id="close-compare-modal" type="button" aria-label="Close comparison" class="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-surface-secondary">
-          <span class="material-symbols-outlined text-base" aria-hidden="true">close</span>
-        </button>
-      </div>
-      <div id="compare-table-container" class="overflow-x-auto"></div>
-    </div>
-  </div>
-
-  <!-- Interactive Cart Drawer (Shell Parity) -->
+  <!-- Interactive Cart Drawer -->
   <div id="cart-drawer-backdrop" hidden class="fixed inset-0 bg-on-surface/50 z-50 flex justify-end">
     <aside aria-label="Shopping Cart" class="w-full max-w-md bg-surface min-h-[1024px] flex flex-col border-l border-outline shadow-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
       <div class="p-4 border-b border-outline flex items-center justify-between">
@@ -563,7 +611,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </aside>
   </div>
 
-  <!-- PIN Code Checker Modal (Shell Parity) -->
+  <!-- PIN Code Checker Modal -->
   <div id="pin-modal-backdrop" hidden class="fixed inset-0 bg-on-surface/50 z-50 flex items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-lg bg-surface border border-outline p-5 shadow-xl flex flex-col gap-4">
       <div class="flex items-center justify-between">
@@ -583,43 +631,61 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
 
+  <!-- AI Shopping Assistant Floating Button & Panel -->
+  <button id="ai-assistant-toggle" type="button" aria-label="Open Ghar Ka Bazar Shopping Assistant" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-deep-blue text-on-deep-blue shadow-lg hover:bg-primary transition-colors duration-state-change">
+    <span class="material-symbols-outlined text-xl text-premium-accent" aria-hidden="true">smart_toy</span>
+    <span class="font-label text-label-md" data-design-text-token="label-md">Ask Bazar AI</span>
+  </button>
+
+  <div id="ai-assistant-panel" hidden class="fixed bottom-20 right-5 z-50 w-80 sm:w-96 rounded-lg bg-surface border border-outline shadow-xl flex flex-col overflow-hidden">
+    <div class="bg-deep-blue text-on-deep-blue px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-lg text-premium-accent" aria-hidden="true">smart_toy</span>
+        <span class="font-title text-title-md" data-design-text-token="title-md">Ghar Ka Bazar Assistant</span>
+      </div>
+      <button id="close-ai-panel" type="button" aria-label="Close assistant" class="text-secondary-blue hover:text-on-deep-blue">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div id="ai-chat-log" class="p-4 max-h-64 overflow-y-auto flex flex-col gap-2.5 bg-surface-secondary">
+      <div class="rounded-md bg-surface border border-outline p-3 font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+        Namaste! I can help you find verified products, check 7-day return eligibility, or apply coupon <strong>GHAR10</strong>. What are you shopping for today?
+      </div>
+    </div>
+    <form id="ai-chat-form" class="p-3 border-t border-outline bg-surface flex items-center gap-2">
+      <input id="ai-chat-input" type="text" placeholder="Ask about deals, PIN delivery, returns..." class="flex-1 rounded border border-outline-variant bg-surface-secondary px-3 py-2 font-body text-body-sm text-on-surface">
+      <button type="submit" class="px-3 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-deep-blue">
+        <span data-design-text-token="label-md">Send</span>
+      </button>
+    </form>
+  </div>
+
   <!-- Toast Feedback -->
   <div id="toast-banner" hidden class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-deep-blue text-on-deep-blue shadow-lg font-label text-label-md" role="status"></div>
 
-  <script data-stitch-original-script="1848d149a7257db8===../../images/prod_smartphone.jpg|||9747a8f2a7a97726===../../images/prod_laptop.jpg|||36342010f1f9f8f2===../../images/prod_smart_tv.jpg|||81101f63adfd8436===../../images/prod_headphones.jpg|||620d2a843d3a597d===../../images/prod_smartwatch.jpg|||600af72e9e98c764===../../images/prod_airfryer.jpg|||f915035cd79bdbfc===../../images/prod_kurta.jpg|||4bd4bbfc48d38abd===../../images/prod_sneakers.jpg|||db3ab142ea5e8727===../../images/prod_mixer_grinder.jpg|||6172c55554a9406d===../../images/prod_rice_grocery.jpg">
+  <script data-stitch-original-script="e16ec1c5b5e754f5===../../images/prod_smartphone.jpg|||0c985ce65a9952d6===../../images/prod_headphones.jpg|||bd8112f3321357bb===../../images/prod_smartwatch.jpg|||1bc64640f98ea1ca===../../images/prod_airfryer.jpg|||ad222cf83e1cdd1e===../../images/prod_kurta.jpg|||04dc08449238a379===../../images/prod_sneakers.jpg|||3dde5a570a5e30f6===../../images/prod_mixer_grinder.jpg|||af4394844d7774cd===../../images/prod_rice_grocery.jpg">
     (function() {
       const PRODUCTS = [
-        { id: 'p1', sku: 'GKB-MOB-001', name: 'Galaxy Nova 5G (128GB, Midnight Blue)', brand: 'Samsung', category: 'mobiles', price: 24999, mrp: 32999, discount: 24, rating: 4.6, reviews: 1240, express: true, cod: true, warranty: '1 Year Brand Warranty', delivery: 'Tomorrow by 9 PM', specs: '6.5" AMOLED • 5000mAh • 50MP OIS', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA6hdDYIr3Ae4I-Ryp06m7gB8rABecKKqTiTycWTOerVyA_-wRbIljbEY9LXsZbZATb_hl8wn0muSjUx5kPSjrvU6IMhNnzSoomV0_iYIbOxvmhgb7tLtWd0xHqB-LwdiBFEA2rL-PvctHA1TkrgaILn45voXxGxkWh_biETt8ktky8liTMXSm2KNIgx_UklCX_aL4QitxP0OlKR-5UxYziSExcYtXHTdbJx2j_1s58YMSfyWNZ8QAzyFA', seller: 'Cloudtail India' },
-        { id: 'p9', sku: 'GKB-COM-009', name: 'IdeaPad Slim 5 Ultrabook (16GB / 512GB SSD)', brand: 'Lenovo', category: 'computers', price: 54990, mrp: 72990, discount: 25, rating: 4.7, reviews: 860, express: true, cod: false, warranty: '1 Year Onsite Warranty', delivery: 'Tomorrow by 9 PM', specs: '14" FHD IPS • Core i5 13th Gen • Backlit KB', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBOHJ3SiJRAOxy8EWK5ke7Th5r_LO90X_wpLfNTaaw4g4TGydWtGIUfoBWXWZiu0kVX5sHofvnFzOiQhBZA9mVmXsLz9BEIpDmjJQDdJpD2SEBT4WUGqoZDxZvlvFN0crRghJ0YNJIASEP03s8bMcC03GPP6BWONUg5_WZqlBjU43Btf4eBhw_WE46JfW2zG3led7UjRZspHVt5NzTI8AthapFsh46f2HL8fwKFY6klSRQZYoeK', seller: 'Lenovo Official Store' },
-        { id: 'p10', sku: 'GKB-ELE-010', name: 'Crystal 4K Ultra HD Smart LED TV (43 inch)', brand: 'Samsung', category: 'electronics', price: 28990, mrp: 45900, discount: 37, rating: 4.6, reviews: 2190, express: false, cod: true, warranty: '2 Years Comprehensive', delivery: 'Delivery in 2-3 Days', specs: '4K HDR10+ • 20W Dolby Audio • 3 HDMI', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAIpGAJoqUCbxo6pbxtX6bH5Z8mcwUmVgOakhz0W825f_MvI35UbxCqL7StYcBWji2E9R2ihjha09XBQunSOafSXa9M1BvzdrckkBydtCkasLKh1Pt3CKtvoWId6EU_hlnNvGYF2hxpVtsyLQTjxUR9gyMq0q0MNQVL3aF9oIeEQJPcnGpkaQD-MPZ_Qa0yPSj5K66JtP2AvP4DGcMWnl09VoY4b58AphEX3EXHsz8CQVkttNDfmGrE', seller: 'Samsung India Direct' },
-        { id: 'p2', sku: 'GKB-ELE-002', name: 'boAt Rockerz 450 Pro ANC Headphones', brand: 'boAt', category: 'electronics', price: 1499, mrp: 3990, discount: 62, rating: 4.5, reviews: 3890, express: true, cod: true, warranty: '1 Year Brand Warranty', delivery: 'Tomorrow by 9 PM', specs: '70H Playback • Bluetooth 5.3 • ASAP Charge', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAeAm17owtk25wbYCIkxuvGMio4iL4mBG_x-Cn38QEApPVOX0s8NZk5VW2sdF3D_NyAq8X1n2RplZ_3R5Lgs_WUDMGbVxmlaifAqO-mLWZPNC3LYTY5s2nXRCrMaUT8DJxUdC-ysk691wO0ekWtObNhaWmHEqB9K1IFYhMBNwmh8j--Q7ZkIpDgExzDQG5boje7MKdFNhZyGxBIFW0S56U4wQg0VkCp4HcVtsyUI_0pb5AJIjeOFeGiuA', seller: 'Imagine Marketing' },
-        { id: 'p3', sku: 'GKB-ELE-003', name: 'AMOLED Smart Fit Watch (Navy Strap)', brand: 'boAt', category: 'electronics', price: 2299, mrp: 5999, discount: 61, rating: 4.4, reviews: 980, express: true, cod: true, warranty: '1 Year Brand Warranty', delivery: 'Tomorrow by 9 PM', specs: '1.43" AMOLED • BT Calling • IP68', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCIY6LwnNqdio35KxaWTa_EB2pTvD7HWT1AFIWRNdzJct5ntCl31g16O6b_ez1pYuNXnsPVtfB3ENI-bE_XIjI5B1Xa45Ap-TK5wMfB36MKjUMCtl-MS3lUiFnLpXvXTn7AQqExxS1O9fqenqSVzcmfEGrJyqtkd9ogZ8iMiM-ZNLuHi7ubnidH_J7WaGxpb5ynIW-Jj4IwvdGslCxCfk1-w1VTwdLwbqbw4_lAvYgoXZXblHv9m0ZhhA', seller: 'Appario Retail' },
-        { id: 'p4', sku: 'GKB-HOM-004', name: 'Prestige Digital Air Fryer 4.5L', brand: 'Prestige', category: 'home', price: 4499, mrp: 7995, discount: 44, rating: 4.7, reviews: 645, express: true, cod: true, warranty: '2 Years TTK Warranty', delivery: 'Tomorrow by 9 PM', specs: '1400W • 8 Presets • Non-Stick Basket', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBU8gxyRgMQH1592TaKPNSpw9X1BJilcY7GBU0bUz6oxnSvZdYqtmFlPTIWMLOVMS-gVqV2RnxY7o0GAQ3P5xWr6k5sQ-SQAI7frr8xIU75RsSu0Ed5AlH6JVyAFX2M3-tQyVB8qREt-dFShqQjmHVHvJM6ZNOgXO6N50TBJQjJfjnGW1MGGe_YRldAkA_NTnS0Eh5lhFLIUi-F3jpjNXsu7foJ5NCDOhUTJjEnkL5kEByGUPZRQZVj', seller: 'TTK Official' },
-        { id: 'p5', sku: 'GKB-FAS-005', name: 'Fabindia Royal Blue Cotton-Silk Kurta', brand: 'Fabindia', category: 'fashion', price: 1899, mrp: 2999, discount: 37, rating: 4.8, reviews: 412, express: false, cod: true, warranty: '7-Day Easy Exchange', delivery: 'Delivery in 2 Days', specs: '80% Cotton 20% Silk • Regular Fit', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDeXei-LjtIUUfvUWNTHCDM7P-7GbrairEBkykVb4e7igYwLK06cAqK8YaTDIDspbm3hmR2y7NXgsqdkPkx4Wq2dj7xzr4D7pjcZuqGiwhFOJ8sSZylOXw9xiWOkXRBfghrZYU0Q2C1eNHT_LIU8t0ZNcnpRSqMn03QjqYP1a551HIM2adPiYGNl-tiXCWvYtATmh6OxD6e-2PldW3eVtk50iHacXHMUlj2GPNNAEM2Zg-hhjY', seller: 'Fabindia Direct' },
-        { id: 'p6', sku: 'GKB-FAS-006', name: 'Campus Nitro Max Running Sneakers', brand: 'Campus', category: 'fashion', price: 1299, mrp: 2499, discount: 48, rating: 4.5, reviews: 2150, express: true, cod: true, warranty: '90 Days Sole Warranty', delivery: 'Tomorrow by 9 PM', specs: 'Breathable Mesh • Memory Foam Insole', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAIluyRolr0QmQjTXMD3vovH2xMC9SfqZg3aUzCaQjYJZ8WEf3poi7KpS9GnYgO80LvF7gsjNf1F3CHHkHngTr6VV5EKoAASv9HzWnxFjx-NMREY4k8w4jIyBVExujPuGYZu_YC8HsbdIv_1kQVj5bcqGOV44_Z7oA8W7mAM3vAdZExQoAA0pgiFN2y1kxWcqpwQSYccnqlePNs8QoHdL3NF52kMLPiuavyypR1cR2vjZjeOpAzFSI', seller: 'Campus Shoes' },
-        { id: 'p7', sku: 'GKB-APP-007', name: 'Prestige Iris 750W Mixer Grinder (3 Jars)', brand: 'Prestige', category: 'appliances', price: 2899, mrp: 4895, discount: 41, rating: 4.6, reviews: 1870, express: true, cod: true, warranty: '2 Years Motor Warranty', delivery: 'Tomorrow by 9 PM', specs: '750W Heavy Motor • 3 SS Jars + Juicer', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBvRu6rfNXEuH_uPlsHMkNTB3Z7R03x2TJ13Cy9-Q_hjysHIe7drjTc8PZM04bWAYL2z4QVGSEwli5kUwzK9rPFdDCuHxwElMe8cLhIoRHNsbFffZnlDGaBjzhv3T4pScqNFFGPbuE5B56Y70e0Ff9yw-Wsi7aVQUpbSmEPc37TnYGx_KO_FaAqM86tMpTJqQ1z39WXCqvD8Mu7_-aXXRD8L5r9OvGZCt2k8JBu9Xjaw6wOx_gK7-dEOu88kyU', seller: 'TTK Official' },
-        { id: 'p8', sku: 'GKB-GRO-008', name: 'Tata Sampann Aged Basmati Rice 5kg', brand: 'Tata', category: 'grocery', price: 649, mrp: 850, discount: 24, rating: 4.8, reviews: 5120, express: true, cod: true, warranty: 'Freshness Guaranteed', delivery: 'Same-Day / Tomorrow', specs: 'Extra Long Grain • 2 Years Aged', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDQYAa6OSW4E6jPiD3__X6Fas57g5KFLeaH4OCLL8vOcRymQH1P07Ty73fj8hl7UQDkwNw50pjDK8MiHmDOhfKUpkjCowTBO62aTkLnpHUM9JD1b79ekYjd0zxcH5siNJ1h_9P8AWkOIuCypG3-93UppdDEaw4zt4n_8r-O-AVd8edXtFo9TsXgFvJn109zmLkMAC7CLYVnC_GBjFyknBdTgXQw5tRExW8f9d98TwxOMG-dXGhCd44BKmuCVw', seller: 'Tata Consumer' }
+        { id: 'p1', name: 'Galaxy Nova 5G (128GB, Midnight Blue)', brand: 'Samsung', category: 'mobiles', collection: 'trending', flash: true, price: 24999, mrp: 32999, discount: 24, rating: 4.6, reviews: 1240, soldPct: 82, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBm9fUeL-Dr5EEY0WVdNerZTM4JPUG748-i8WY8zKVQGzOKPfZrkRqYeN3iKo3jgUdIcAp8aBFrS6FL6d7t9XVpnuAeZPW6uIu-8MkIavVjZZnK2foLuECXkSOHrWw4WaztyJCY99ew7mX2mmbpfGS-HveeKmouNhvE7-7-COuGsxOeWuwb073yo9d86bjwygMZuDgteEsY3Xh5jHCyiqxggZ6dq9s81p6KYdb40cHEwc4pJqEWUzpAO70', seller: 'Cloudtail India' },
+        { id: 'p2', name: 'boAt Rockerz 450 Pro ANC Headphones', brand: 'boAt', category: 'electronics', collection: 'trending', flash: true, price: 1499, mrp: 3990, discount: 62, rating: 4.5, reviews: 3890, soldPct: 91, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBkoKikp88U46LeAze4S4CtkwxJNXbCgOshCIU1-eneh2joKa67iakxpwIvxfXNIAXYgw_zJZGt3_pEzeSUEjcUihoPDmYMNb8rFixLQ8tN7QeVl76CwXtCdccc9dnt3zW9nDE4_woeuSNIA-A1HWSOArNPypIFsJSzqUdwaUk_NLy8UTekNwZJ_DqSqK_oJhuXUdZgOcAuKK_gcnz4vRJ9OfD545_TeybTgm2_C9fanpBI365BdznWag', seller: 'Imagine Marketing' },
+        { id: 'p3', name: 'AMOLED Smart Fit Watch (Navy Strap)', brand: 'boAt', category: 'electronics', collection: 'bestsellers', flash: true, price: 2299, mrp: 5999, discount: 61, rating: 4.4, reviews: 980, soldPct: 74, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCSCF69X21TEnviN3644mu1Ko4-xHqOuYu3yklxP2jnkJCMgM57aVSRCVP9tCzt0x43qtCuE5etgmDPzFbkbKXKzUwHIISCSdq0HCek7lZnut3TYEABA_DpUgDdsXFBm4mPgrxR91pQMLWl_7ZGzDvGF--GF-eUQiOSzHt6DV0IA7ACxE9_3ifB-uIIy956plKj-dTVuAQzxXyeSnFMV4PZn3Tbh5grQgbDZHJ7pJJ_jqNwiZEWra1OYQ', seller: 'Appario Retail' },
+        { id: 'p4', name: 'Prestige Digital Air Fryer 4.5L', brand: 'Prestige', category: 'home', collection: 'bestsellers', flash: true, price: 4499, mrp: 7995, discount: 44, rating: 4.7, reviews: 645, soldPct: 68, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDHtjShhnjI-48SylWNcb3Q1ePOBVHeG-Yh0sAd9tkI6wgp9TTYqopyggLq-JAMnCTYAlASansPqa9Yrq4b57DzPNnnzKm0_Jg0TEqK60mzhHjuiBIoCreX9GCy33TYfpblmi_s2WtMEcjcTgHIHyNsV243wcDncf8WjAk8qfIf8rtceJjoGnT3YPdbofNKeI9l90BzeS994LeuJiTbvv1GQW-rPjLm2PogJ3IB-UBH6Ri6Qsau7Vbp', seller: 'TTK Official' },
+        { id: 'p5', name: 'Fabindia Royal Blue Cotton-Silk Kurta', brand: 'Fabindia', category: 'fashion', collection: 'trending', flash: false, price: 1899, mrp: 2999, discount: 37, rating: 4.8, reviews: 412, soldPct: 50, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCbX4g6NWT-Lwt7BtMUjtHC0RrGjGldg15bNgQhMEToj7se75e-5NOeGd4V5KIzk2V70PoChdvvFDHq-ujYFRFubeYbnb-W34jBVABO2QZn2cCTNw6v6MxR9m6906NAc6AB78rWEaL9K1ykL4wZau-jj5D8gE5Ysl5rMOGFqBp_mnJjoOvY2PNWBuzDW-PGVLcncSsxMFtkwUoarEBqrAfS7vUAQ3pKC_cqTeUjPM1U4zfeDTQ', seller: 'Fabindia Direct' },
+        { id: 'p6', name: 'Campus Nitro Max Running Sneakers', brand: 'Campus', category: 'fashion', collection: 'bestsellers', flash: false, price: 1299, mrp: 2499, discount: 48, rating: 4.5, reviews: 2150, soldPct: 60, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAf9kHujUb5-xxDpd7XEBC7vZ9cuueNSaJinTDnmUztKxuOXZcHAFfGGeNo9zBZFlVq3lfucbSkAtt3TvvcrE1VEZjTECppVNnDYNLE9lU4uCdnniJn6-BmFpvaBT4pTwKFY9l1q5DGtNeR4bUB-KjdlSguUbelcfCVyPZ1d3RelEYaLDk6KeLCe9GW3pYPhQ9YrUH4aQMdfrL2StQu43Hw965_adJjgfUMwfpQydxlUUc6c03qa5M', seller: 'Campus Shoes' },
+        { id: 'p7', name: 'Prestige Iris 750W Mixer Grinder (3 Jars)', brand: 'Prestige', category: 'appliances', collection: 'recommended', flash: false, price: 2899, mrp: 4895, discount: 41, rating: 4.6, reviews: 1870, soldPct: 55, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCjpm-urczxMZ89dEh_mTtB1Fz7MdnvNV_2sUb9oUNsyu1e4Ky1X3yEs8NzI9n33TVt_XrMwVKeMI1HXWtweP29kYnoN8D3tqWVjrtorL9x3xSUMMhhrwi--GqOzm7nkohtrBlKvHLEfZDqniTuwOa9A7VaXDQ34LUkijQPHnzr4o3ylJSA9TzOfaL47ytcmJ4vZ532Lzf8M5qaTJd_2K-nyEA5wATArGidizqq3cYHQ1d8kI54jFK5gEcrf2k', seller: 'TTK Official' },
+        { id: 'p8', name: 'Tata Sampann Aged Basmati Rice 5kg', brand: 'Tata', category: 'grocery', collection: 'recommended', flash: false, price: 649, mrp: 850, discount: 24, rating: 4.8, reviews: 5120, soldPct: 70, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAml-6xd-dqSTean7BM2eBzo6d_MBShC39b0eFyWBQz8v4aVbBpklU89aori1UwHqIjTTCe8PY_rjGyJdd5r6fZegPidFKYllCez2baX-DUj6UtL__-0rzBO7JgYL0JrGlOTC83mluzi0sC4jVGE5PoVr15jr1sgd8T3p3aXmaosmDqFvgqwPA2IZ0Wu1niIwD5Y7QqtNT-dY650FljjmANHotcFYgHpc-Y6p7xnzbM-DSO8cM9OrW1OgsEtA', seller: 'Tata Consumer' }
       ];
 
       let cart = [
-        { ...PRODUCTS[3], qty: 1 },
-        { ...PRODUCTS[9], qty: 1 }
+        { ...PRODUCTS[1], qty: 1 },
+        { ...PRODUCTS[7], qty: 1 }
       ];
       let wishlist = new Set(['p1', 'p5']);
-      let compareIds = new Set();
+      let activeCollection = 'trending';
+      let activeCategory = 'all';
+      let activeBrand = null;
       let couponApplied = false;
-
-      let state = {
-        query: '',
-        category: 'all',
-        maxPrice: 60000,
-        brands: new Set(),
-        minRating: 0,
-        discount40: false,
-        expressOnly: false,
-        codOnly: false,
-        sort: 'relevance'
-      };
+      let isHindi = false;
 
       const formatINR = (num) => '₹' + num.toLocaleString('en-IN');
 
@@ -631,133 +697,75 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         el._t = setTimeout(() => { el.hidden = true; }, 2600);
       }
 
-      function getFilteredProducts() {
-        let list = PRODUCTS.filter(p => {
-          if (state.category !== 'all' && p.category !== state.category) return false;
-          if (p.price > state.maxPrice) return false;
-          if (state.brands.size > 0 && !state.brands.has(p.brand)) return false;
-          if (p.rating < state.minRating) return false;
-          if (state.discount40 && p.discount < 40) return false;
-          if (state.expressOnly && !p.express) return false;
-          if (state.codOnly && !p.cod) return false;
-          if (state.query) {
-            const q = state.query.toLowerCase();
-            const hay = `${p.name} ${p.brand} ${p.category} ${p.sku} ${p.specs}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-
-        if (state.sort === 'popularity') list.sort((a, b) => b.reviews - a.reviews);
-        else if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
-        else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
-        else if (state.sort === 'rating') list.sort((a, b) => b.rating - a.rating);
-        else if (state.sort === 'discount') list.sort((a, b) => b.discount - a.discount);
-
-        return list;
-      }
-
-      function renderActiveChips() {
-        const bar = document.getElementById('active-chips-bar');
-        const chips = [];
-        if (state.query) chips.push({ label: `Query: "${state.query}"`, key: 'query' });
-        if (state.category !== 'all') chips.push({ label: `Category: ${state.category}`, key: 'category' });
-        if (state.maxPrice < 60000) chips.push({ label: `Max: ${formatINR(state.maxPrice)}`, key: 'price' });
-        state.brands.forEach(b => chips.push({ label: `Brand: ${b}`, key: `brand:${b}` }));
-        if (state.minRating > 0) chips.push({ label: `${state.minRating}★ & above`, key: 'rating' });
-        if (state.discount40) chips.push({ label: '40%+ OFF', key: 'discount40' });
-        if (state.expressOnly) chips.push({ label: 'Express 1-Day', key: 'express' });
-        if (state.codOnly) chips.push({ label: 'COD Eligible', key: 'cod' });
-
-        if (!chips.length) { bar.hidden = true; bar.innerHTML = ''; return; }
-        bar.hidden = false;
-        bar.innerHTML = chips.map(c => `
-          <button type="button" data-remove-chip="${c.key}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-blue text-on-secondary-blue font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
-            <span>${c.label}</span>
-            <span class="material-symbols-outlined text-sm" aria-hidden="true">close</span>
-          </button>
-        `).join('');
-      }
-
-      function renderProducts() {
-        const list = getFilteredProducts();
-        document.getElementById('results-count-label').textContent = `Showing ${list.length} of ${PRODUCTS.length} products`;
-        renderActiveChips();
-
-        const grid = document.getElementById('products-grid');
-        if (!list.length) {
-          grid.innerHTML = `
-            <div class="col-span-full rounded-lg bg-surface border border-outline p-10 text-center flex flex-col items-center gap-3">
-              <span class="material-symbols-outlined text-4xl text-on-surface-secondary" aria-hidden="true">search_off</span>
-              <h2 class="font-headline text-headline-sm text-on-surface">No matching products found</h2>
-              <p class="font-body text-body-md text-on-surface-secondary">Try clearing one or more filters or searching a broader term.</p>
-              <button type="button" id="empty-reset-btn" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-deep-blue">Reset All Filters</button>
-            </div>
-          `;
-          return;
-        }
-
-        grid.innerHTML = list.map(p => {
-          const inWish = wishlist.has(p.id);
-          const isCompared = compareIds.has(p.id);
-          return `
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface border border-outline p-4 flex flex-col justify-between gap-3 hover:shadow-md transition-shadow duration-state-change h-full">
-              <div class="flex flex-col gap-2.5">
-                <div class="relative rounded bg-surface-secondary overflow-hidden aspect-square flex items-center justify-center">
-                  <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
-                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">${p.discount}% OFF</span>
-                  <button type="button" data-wish="${p.id}" aria-label="Toggle wishlist" class="wish-btn absolute top-2 right-2 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center ${inWish ? 'text-error' : 'text-on-surface-secondary'} hover:text-error transition-colors duration-state-change">
-                    <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' ${inWish ? 1 : 0};" aria-hidden="true">favorite</span>
-                  </button>
-                </div>
-
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">${p.brand}</span>
-                  <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">
-                    <span class="material-symbols-outlined text-sm text-premium-accent" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
-                    ${p.rating} (${p.reviews.toLocaleString('en-IN')})
-                  </span>
-                </div>
-
-                <h3 class="font-title text-title-md text-on-surface text-balance line-clamp-2" data-design-text-token="title-md">${p.name}</h3>
-                <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">${p.specs}</p>
-              </div>
-
-              <div class="flex flex-col gap-2.5 pt-2 border-t border-outline">
-                <div class="flex items-baseline justify-between gap-2">
-                  <div class="flex items-baseline gap-2">
-                    <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">${formatINR(p.price)}</span>
-                    <span class="font-body text-body-sm text-on-surface-secondary line-through tabular-nums" data-design-text-token="body-sm">${formatINR(p.mrp)}</span>
-                  </div>
-                  <label class="inline-flex items-center gap-1.5 cursor-pointer font-label text-label-sm text-on-surface-secondary">
-                    <input type="checkbox" data-compare="${p.id}" ${isCompared ? 'checked' : ''} class="compare-checkbox rounded text-primary focus:ring-primary">
-                    <span>Compare</span>
-                  </label>
-                </div>
-
-                <div class="flex items-center justify-between font-body text-body-sm text-on-surface-secondary">
-                  <span>${p.delivery}</span>
-                  <span>${p.cod ? 'COD Available' : 'Prepaid Only'}</span>
-                </div>
-
-                <button type="button" data-add="${p.id}" class="add-cart-btn w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-deep-blue transition-colors duration-state-change">
-                  <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
-                  <span data-design-text-token="label-md">Add to Cart</span>
+      function renderProductCard(p, isFlash) {
+        const inWish = wishlist.has(p.id);
+        return `
+          <article data-component-id="${isFlash ? 'card-flash-deal' : 'card-action'}" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface border border-outline p-4 flex flex-col justify-between gap-3 hover:shadow-md transition-shadow duration-state-change h-full">
+            <div class="flex flex-col gap-2.5">
+              <div class="relative rounded bg-surface-secondary overflow-hidden aspect-square flex items-center justify-center">
+                <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">${p.discount}% OFF</span>
+                <button type="button" data-wish="${p.id}" aria-label="Toggle wishlist" class="wish-btn absolute top-2 right-2 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center ${inWish ? 'text-error' : 'text-on-surface-secondary'} hover:text-error transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' ${inWish ? 1 : 0};" aria-hidden="true">favorite</span>
                 </button>
               </div>
-            </article>
-          `;
-        }).join('');
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">${p.brand}</span>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-sm text-premium-accent" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+                  ${p.rating} (${p.reviews.toLocaleString('en-IN')})
+                </span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface text-balance line-clamp-2" data-design-text-token="title-md">${p.name}</h3>
+            </div>
+
+            <div class="flex flex-col gap-2.5 pt-2 border-t border-outline">
+              <div class="flex items-baseline gap-2">
+                <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">${formatINR(p.price)}</span>
+                <span class="font-body text-body-sm text-on-surface-secondary line-through tabular-nums" data-design-text-token="body-sm">${formatINR(p.mrp)}</span>
+              </div>
+              ${isFlash ? `
+                <div class="flex flex-col gap-1">
+                  <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full bg-error rounded-full" style="width: ${p.soldPct}%"></div>
+                  </div>
+                  <span class="font-body text-body-sm text-on-surface-secondary tabular-nums" data-design-text-token="body-sm">${p.soldPct}% claimed • Verified Seller</span>
+                </div>
+              ` : ''}
+              <button type="button" data-add="${p.id}" class="add-cart-btn w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-deep-blue transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-md">Add to Cart</span>
+              </button>
+            </div>
+          </article>
+        `;
       }
 
-      function updateCompareTray() {
-        const tray = document.getElementById('compare-tray');
-        const txt = document.getElementById('compare-count-text');
-        if (compareIds.size === 0) {
-          tray.hidden = true;
+      function renderGrids() {
+        const flashGrid = document.getElementById('flash-deals-grid');
+        flashGrid.innerHTML = PRODUCTS.filter(p => p.flash).map(p => renderProductCard(p, true)).join('');
+
+        const colGrid = document.getElementById('collections-grid');
+        let list = PRODUCTS;
+        if (activeCategory !== 'all') {
+          list = list.filter(p => p.category === activeCategory);
+        } else if (activeBrand) {
+          list = list.filter(p => p.brand === activeBrand);
         } else {
-          tray.hidden = false;
-          txt.textContent = `${compareIds.size} product${compareIds.size > 1 ? 's' : ''} selected to compare (max 4)`;
+          const filtered = list.filter(p => p.collection === activeCollection);
+          list = filtered.length >= 4 ? filtered : list.slice(0, 4);
+        }
+        colGrid.innerHTML = list.length
+          ? list.map(p => renderProductCard(p, false)).join('')
+          : '<div class="col-span-full p-8 text-center rounded-md bg-surface border border-outline font-body text-body-md text-on-surface-secondary">No products match this filter right now.</div>';
+
+        const banner = document.getElementById('active-filter-banner');
+        const bannerText = document.getElementById('active-filter-text');
+        if (activeCategory !== 'all' || activeBrand) {
+          banner.hidden = false;
+          bannerText.textContent = activeBrand ? `Filtered by Brand: ${activeBrand}` : `Filtered by Category: ${activeCategory.toUpperCase()}`;
+        } else {
+          banner.hidden = true;
         }
       }
 
@@ -786,127 +794,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           `).join('');
         }
+
         const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
         const total = couponApplied ? Math.round(subtotal * 0.9) : subtotal;
         document.getElementById('cart-subtotal').textContent = formatINR(subtotal);
         document.getElementById('cart-total').textContent = formatINR(total);
       }
 
-      function resetAllFilters() {
-        state = { query: '', category: 'all', maxPrice: 60000, brands: new Set(), minRating: 0, discount40: false, expressOnly: false, codOnly: false, sort: state.sort };
-        document.getElementById('marketplace-search').value = '';
-        document.querySelector('input[name="filter-category"][value="all"]').checked = true;
-        document.getElementById('price-range-slider').value = 60000;
-        document.getElementById('price-range-value').textContent = 'Up to ₹60,000';
-        document.querySelectorAll('.brand-checkbox').forEach(cb => cb.checked = false);
-        document.querySelector('input[name="filter-rating"][value="0"]').checked = true;
-        document.getElementById('filter-discount-40').checked = false;
-        document.getElementById('filter-express').checked = false;
-        document.getElementById('filter-cod').checked = false;
-        renderProducts();
-      }
-
-      // Filter & Sort Listeners
-      document.querySelectorAll('input[name="filter-category"]').forEach(r => {
-        r.addEventListener('change', (e) => { state.category = e.target.value; renderProducts(); });
-      });
-      document.getElementById('price-range-slider').addEventListener('input', (e) => {
-        state.maxPrice = Number(e.target.value);
-        document.getElementById('price-range-value').textContent = `Up to ${formatINR(state.maxPrice)}`;
-        renderProducts();
-      });
-      document.querySelectorAll('.brand-checkbox').forEach(cb => {
-        cb.addEventListener('change', (e) => {
-          if (e.target.checked) state.brands.add(e.target.value);
-          else state.brands.delete(e.target.value);
-          renderProducts();
-        });
-      });
-      document.querySelectorAll('input[name="filter-rating"]').forEach(r => {
-        r.addEventListener('change', (e) => { state.minRating = Number(e.target.value); renderProducts(); });
-      });
-      document.getElementById('filter-discount-40').addEventListener('change', (e) => { state.discount40 = e.target.checked; renderProducts(); });
-      document.getElementById('filter-express').addEventListener('change', (e) => { state.expressOnly = e.target.checked; renderProducts(); });
-      document.getElementById('filter-cod').addEventListener('change', (e) => { state.codOnly = e.target.checked; renderProducts(); });
-      document.getElementById('clear-all-filters').addEventListener('click', resetAllFilters);
-
-      document.getElementById('mobile-filter-toggle').addEventListener('click', () => {
-        document.getElementById('filters-sidebar').classList.toggle('hidden');
-      });
-
-      // Search Input
-      const searchInput = document.getElementById('marketplace-search');
-      const suggBox = document.getElementById('search-suggestions');
-      const suggList = document.getElementById('search-suggestions-list');
-      searchInput.addEventListener('input', () => {
-        state.query = searchInput.value.trim();
-        renderProducts();
-        if (!state.query) { suggBox.hidden = true; return; }
-        const matches = PRODUCTS.filter(p => `${p.name} ${p.brand}`.toLowerCase().includes(state.query.toLowerCase())).slice(0, 4);
-        suggList.innerHTML = matches.length
-          ? matches.map(m => `<button type="button" data-pick-query="${m.brand}" class="w-full text-left px-3 py-2 rounded hover:bg-surface-secondary flex items-center justify-between"><span class="font-body text-body-sm text-on-surface">${m.name}</span><span class="font-label text-label-sm text-primary tabular-nums">${formatINR(m.price)}</span></button>`).join('')
-          : '<div class="px-3 py-2 font-body text-body-sm text-on-surface-secondary">No matching suggestions.</div>';
-        suggBox.hidden = false;
-      });
       document.addEventListener('click', (e) => {
-        const pick = e.target.closest('[data-pick-query]');
-        if (pick) {
-          searchInput.value = pick.getAttribute('data-pick-query');
-          state.query = searchInput.value;
-          suggBox.hidden = true;
-          renderProducts();
-        } else if (!e.target.closest('#marketplace-search') && !e.target.closest('#search-suggestions')) {
-          suggBox.hidden = true;
-        }
-      });
-
-      // Delegated clicks
-      document.addEventListener('click', (e) => {
-        const sortBtn = e.target.closest('.sort-btn');
-        if (sortBtn) {
-          state.sort = sortBtn.getAttribute('data-sort');
-          document.querySelectorAll('.sort-btn').forEach(b => {
-            b.className = b === sortBtn
-              ? 'sort-btn px-3 py-1.5 rounded-full bg-secondary-blue text-on-secondary-blue font-label text-label-md transition-colors duration-state-change'
-              : 'sort-btn px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary font-label text-label-md transition-colors duration-state-change';
-          });
-          renderProducts();
-        }
-
-        const catNav = e.target.closest('.cat-nav-btn');
-        if (catNav) {
-          state.category = catNav.getAttribute('data-cat');
-          const radio = document.querySelector(`input[name="filter-category"][value="${state.category}"]`);
-          if (radio) radio.checked = true;
-          document.querySelectorAll('.cat-nav-btn').forEach(b => {
-            b.className = b === catNav
-              ? 'cat-nav-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-blue text-on-secondary-blue font-label text-label-md transition-colors duration-state-change'
-              : 'cat-nav-btn shrink-0 px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change';
-          });
-          renderProducts();
-        }
-
-        const chipBtn = e.target.closest('[data-remove-chip]');
-        if (chipBtn) {
-          const key = chipBtn.getAttribute('data-remove-chip');
-          if (key === 'query') { state.query = ''; searchInput.value = ''; }
-          else if (key === 'category') { state.category = 'all'; document.querySelector('input[name="filter-category"][value="all"]').checked = true; }
-          else if (key === 'price') { state.maxPrice = 60000; document.getElementById('price-range-slider').value = 60000; document.getElementById('price-range-value').textContent = 'Up to ₹60,000'; }
-          else if (key.startsWith('brand:')) {
-            const b = key.split(':')[1];
-            state.brands.delete(b);
-            const cb = document.querySelector(`.brand-checkbox[value="${b}"]`);
-            if (cb) cb.checked = false;
-          }
-          else if (key === 'rating') { state.minRating = 0; document.querySelector('input[name="filter-rating"][value="0"]').checked = true; }
-          else if (key === 'discount40') { state.discount40 = false; document.getElementById('filter-discount-40').checked = false; }
-          else if (key === 'express') { state.expressOnly = false; document.getElementById('filter-express').checked = false; }
-          else if (key === 'cod') { state.codOnly = false; document.getElementById('filter-cod').checked = false; }
-          renderProducts();
-        }
-
-        if (e.target.closest('#empty-reset-btn')) resetAllFilters();
-
         const addBtn = e.target.closest('.add-cart-btn');
         if (addBtn) {
           const id = addBtn.getAttribute('data-add');
@@ -923,24 +818,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const id = wishBtn.getAttribute('data-wish');
           if (wishlist.has(id)) { wishlist.delete(id); showToast('Removed from Wishlist'); }
           else { wishlist.add(id); showToast('Saved to Wishlist'); }
-          renderProducts();
+          renderGrids();
           renderCart();
-        }
-
-        const compCb = e.target.closest('.compare-checkbox');
-        if (compCb) {
-          const id = compCb.getAttribute('data-compare');
-          if (compCb.checked) {
-            if (compareIds.size >= 4) {
-              compCb.checked = false;
-              showToast('You can compare up to 4 products at a time');
-              return;
-            }
-            compareIds.add(id);
-          } else {
-            compareIds.delete(id);
-          }
-          updateCompareTray();
         }
 
         const dec = e.target.closest('[data-qty-dec]');
@@ -951,6 +830,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           else cart = cart.filter(c => c.id !== id);
           renderCart();
         }
+
         const inc = e.target.closest('[data-qty-inc]');
         if (inc) {
           const id = inc.getAttribute('data-qty-inc');
@@ -958,73 +838,236 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (item) item.qty += 1;
           renderCart();
         }
+
         const rem = e.target.closest('[data-remove]');
         if (rem) {
           const id = rem.getAttribute('data-remove');
           cart = cart.filter(c => c.id !== id);
           renderCart();
         }
+
+        const catBtn = e.target.closest('.cat-nav-btn, .cat-shortcut-card');
+        if (catBtn) {
+          activeCategory = catBtn.getAttribute('data-cat') || catBtn.getAttribute('data-cat-shortcut');
+          activeBrand = null;
+          renderGrids();
+          document.getElementById('collections-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const brandBtn = e.target.closest('.brand-filter-btn');
+        if (brandBtn) {
+          activeBrand = brandBtn.getAttribute('data-brand');
+          activeCategory = 'all';
+          renderGrids();
+          document.getElementById('collections-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const colTab = e.target.closest('.collection-tab');
+        if (colTab) {
+          activeCollection = colTab.getAttribute('data-collection');
+          activeCategory = 'all';
+          activeBrand = null;
+          document.querySelectorAll('.collection-tab').forEach(t => {
+            const sel = t === colTab;
+            t.setAttribute('aria-selected', sel ? 'true' : 'false');
+            t.className = sel
+              ? 'collection-tab px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change'
+              : 'collection-tab px-4 py-2 rounded-full bg-surface text-on-surface-secondary border border-outline hover:bg-secondary-blue hover:text-on-secondary-blue font-label text-label-md transition-colors duration-state-change';
+          });
+          renderGrids();
+        }
       });
 
-      // Compare Modal
-      document.getElementById('clear-compare-btn').addEventListener('click', () => {
-        compareIds.clear();
-        updateCompareTray();
-        renderProducts();
-      });
-      document.getElementById('open-compare-modal').addEventListener('click', () => {
-        const items = PRODUCTS.filter(p => compareIds.has(p.id));
-        const tbl = document.getElementById('compare-table-container');
-        tbl.innerHTML = `
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-outline">
-                <th class="p-3 font-label text-label-md text-on-surface-secondary">Attribute</th>
-                ${items.map(i => `<th class="p-3 font-title text-title-md text-on-surface">${i.name}</th>`).join('')}
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-outline font-body text-body-sm">
-              <tr><td class="p-3 font-label text-on-surface-secondary">Price</td>${items.map(i => `<td class="p-3 font-headline text-title-lg text-primary tabular-nums">${formatINR(i.price)}</td>`).join('')}</tr>
-              <tr><td class="p-3 font-label text-on-surface-secondary">Brand</td>${items.map(i => `<td class="p-3">${i.brand}</td>`).join('')}</tr>
-              <tr><td class="p-3 font-label text-on-surface-secondary">Rating</td>${items.map(i => `<td class="p-3 tabular-nums">${i.rating} ★ (${i.reviews})</td>`).join('')}</tr>
-              <tr><td class="p-3 font-label text-on-surface-secondary">Specifications</td>${items.map(i => `<td class="p-3">${i.specs}</td>`).join('')}</tr>
-              <tr><td class="p-3 font-label text-on-surface-secondary">Warranty</td>${items.map(i => `<td class="p-3">${i.warranty}</td>`).join('')}</tr>
-              <tr><td class="p-3 font-label text-on-surface-secondary">Delivery</td>${items.map(i => `<td class="p-3">${i.delivery}</td>`).join('')}</tr>
-            </tbody>
-          </table>
-        `;
-        document.getElementById('compare-modal-backdrop').hidden = false;
-      });
-      document.getElementById('close-compare-modal').addEventListener('click', () => {
-        document.getElementById('compare-modal-backdrop').hidden = true;
+      document.getElementById('clear-filter-btn').addEventListener('click', () => {
+        activeCategory = 'all';
+        activeBrand = null;
+        renderGrids();
       });
 
-      // Cart Drawer & PIN Modal
-      document.getElementById('open-cart-btn').addEventListener('click', () => { document.getElementById('cart-drawer-backdrop').hidden = false; });
-      document.getElementById('close-cart-btn').addEventListener('click', () => { document.getElementById('cart-drawer-backdrop').hidden = true; });
+      // Cart Drawer
+      document.getElementById('open-cart-btn').addEventListener('click', () => {
+        document.getElementById('cart-drawer-backdrop').hidden = false;
+      });
+      document.getElementById('close-cart-btn').addEventListener('click', () => {
+        document.getElementById('cart-drawer-backdrop').hidden = true;
+      });
       document.getElementById('apply-coupon-btn').addEventListener('click', () => {
-        if (document.getElementById('coupon-input').value.trim().toUpperCase() === 'GHAR10') {
+        const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+        const status = document.getElementById('coupon-status');
+        if (code === 'GHAR10') {
           couponApplied = true;
-          const status = document.getElementById('coupon-status');
           status.textContent = 'GHAR10 applied: 10% instant discount!';
           status.hidden = false;
           renderCart();
-        } else showToast('Try coupon code GHAR10');
+        } else {
+          showToast('Try coupon code GHAR10 for 10% off');
+        }
       });
-      document.getElementById('open-pin-modal').addEventListener('click', () => { document.getElementById('pin-modal-backdrop').hidden = false; });
-      document.getElementById('close-pin-modal').addEventListener('click', () => { document.getElementById('pin-modal-backdrop').hidden = true; });
+      document.getElementById('checkout-btn').addEventListener('click', () => {
+        showToast('Proceeding to secure UPI & Card Checkout...');
+      });
+
+      // PIN Modal
+      document.getElementById('open-pin-modal').addEventListener('click', () => {
+        document.getElementById('pin-modal-backdrop').hidden = false;
+      });
+      document.getElementById('close-pin-modal').addEventListener('click', () => {
+        document.getElementById('pin-modal-backdrop').hidden = true;
+      });
       document.getElementById('save-pin-btn').addEventListener('click', () => {
         const pin = document.getElementById('pin-input').value.trim();
         if (/^[1-9][0-9]{5}$/.test(pin)) {
-          document.getElementById('header-pin-label').textContent = `${pin} • India`;
+          const cityMap = { '110001': 'New Delhi', '400001': 'Mumbai', '560001': 'Bengaluru', '781001': 'Guwahati' };
+          const city = cityMap[pin] || 'India';
+          document.getElementById('header-pin-label').textContent = `${pin} • ${city}`;
           document.getElementById('pin-modal-backdrop').hidden = true;
-          showToast(`Delivery updated to PIN ${pin}`);
+          showToast(`Delivery updated to PIN ${pin} (${city})`);
         } else {
           document.getElementById('pin-result').textContent = 'Please enter a valid 6-digit Indian PIN code.';
         }
       });
 
-      renderProducts();
+      // Live Search Suggestions
+      const searchInput = document.getElementById('marketplace-search');
+      const suggBox = document.getElementById('search-suggestions');
+      const suggList = document.getElementById('search-suggestions-list');
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) { suggBox.hidden = true; return; }
+        const matches = PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)).slice(0, 4);
+        suggList.innerHTML = matches.length
+          ? matches.map(m => `<button type="button" data-add="${m.id}" class="add-cart-btn w-full text-left px-3 py-2 rounded hover:bg-surface-secondary flex items-center justify-between"><span class="font-body text-body-sm text-on-surface">${m.name}</span><span class="font-label text-label-sm text-primary tabular-nums">${formatINR(m.price)}</span></button>`).join('')
+          : '<div class="px-3 py-2 font-body text-body-sm text-on-surface-secondary">No matching products found.</div>';
+        suggBox.hidden = false;
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#marketplace-search') && !e.target.closest('#search-suggestions')) {
+          suggBox.hidden = true;
+        }
+      });
+
+      // Hero Carousel
+      let slideIdx = 0;
+      function showSlide(idx) {
+        slideIdx = (idx + 2) % 2;
+        document.getElementById('hero-slide-0').hidden = slideIdx !== 0;
+        document.getElementById('hero-slide-1').hidden = slideIdx !== 1;
+        document.querySelectorAll('.hero-dot').forEach((d, i) => {
+          d.className = i === slideIdx
+            ? 'hero-dot w-6 h-2 rounded-full bg-premium-accent transition-all duration-state-change'
+            : 'hero-dot w-2 h-2 rounded-full bg-surface/60 transition-all duration-state-change';
+        });
+      }
+      document.getElementById('hero-prev').addEventListener('click', () => showSlide(slideIdx - 1));
+      document.getElementById('hero-next').addEventListener('click', () => showSlide(slideIdx + 1));
+
+      // Language Toggle EN / HI
+      document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+        isHindi = !isHindi;
+        document.getElementById('announcement-delivery').textContent = isHindi
+          ? '₹499 से अधिक के ऑर्डर पर मुफ्त डिलीवरी'
+          : 'Free delivery on orders above ₹499';
+        document.getElementById('hero-title-0').textContent = isHindi
+          ? 'अपने घर और टेक को आज ही अपग्रेड करें'
+          : 'Upgrade Your Home & Tech Today';
+        showToast(isHindi ? 'भाषा हिंदी में बदली गई' : 'Language switched to English');
+      });
+
+      // Newsletter
+      document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fb = document.getElementById('newsletter-feedback');
+        fb.textContent = 'Subscribed to Ghar Ka Bazar deal alerts!';
+        fb.hidden = false;
+        document.getElementById('newsletter-email').value = '';
+      });
+
+      // AI Assistant
+      document.getElementById('ai-assistant-toggle').addEventListener('click', () => {
+        const panel = document.getElementById('ai-assistant-panel');
+        panel.hidden = !panel.hidden;
+      });
+      document.getElementById('close-ai-panel').addEventListener('click', () => {
+        document.getElementById('ai-assistant-panel').hidden = true;
+      });
+      document.getElementById('ai-chat-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('ai-chat-input');
+        const q = inp.value.trim();
+        if (!q) return;
+        const log = document.getElementById('ai-chat-log');
+        log.innerHTML += `<div class="self-end rounded-md bg-primary text-on-primary p-2.5 font-body text-body-sm">${q}</div>`;
+        inp.value = '';
+        setTimeout(() => {
+          log.innerHTML += `<div class="rounded-md bg-surface border border-outline p-2.5 font-body text-body-sm text-on-surface">We currently have 8 featured deals live, including Galaxy Nova 5G at ₹24,999 and 7-day easy returns across 19,000+ PIN codes.</div>`;
+          log.scrollTop = log.scrollHeight;
+        }, 300);
+      });
+
+      // Live Flash Countdown
+      let secsLeft = 4 * 3600 + 38 * 60 + 19;
+      setInterval(() => {
+        if (secsLeft > 0) secsLeft--;
+        const h = String(Math.floor(secsLeft / 3600)).padStart(2, '0');
+        const m = String(Math.floor((secsLeft % 3600) / 60)).padStart(2, '0');
+        const s = String(secsLeft % 60).padStart(2, '0');
+        document.getElementById('timer-hours').textContent = h;
+        document.getElementById('timer-mins').textContent = m;
+        document.getElementById('timer-secs').textContent = s;
+      }, 1000);
+
+      // Hero dots & backdrop close
+      document.querySelectorAll('.hero-dot').forEach(dot => {
+        dot.addEventListener('click', () => showSlide(Number(dot.getAttribute('data-slide'))));
+      });
+      document.getElementById('cart-drawer-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'cart-drawer-backdrop') e.target.hidden = true;
+      });
+      document.getElementById('pin-modal-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'pin-modal-backdrop') e.target.hidden = true;
+      });
+
+      // Search submit & Voice search
+      document.getElementById('search-submit-btn').addEventListener('click', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) { showToast('Type a product or brand to search'); return; }
+        const matches = PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+        suggBox.hidden = true;
+        if (matches.length) {
+          document.getElementById('collections-grid').innerHTML = matches.map(p => renderProductCard(p, false)).join('');
+          document.getElementById('active-filter-banner').hidden = false;
+          document.getElementById('active-filter-text').textContent = `Search results for "${searchInput.value.trim()}" (${matches.length})`;
+          document.getElementById('collections-section').scrollIntoView({ behavior: 'smooth' });
+        } else {
+          showToast(`No products found for "${searchInput.value.trim()}"`);
+        }
+      });
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); document.getElementById('search-submit-btn').click(); }
+      });
+      document.getElementById('voice-search-btn').addEventListener('click', () => {
+        searchInput.value = 'boAt';
+        searchInput.dispatchEvent(new Event('input'));
+        showToast('Voice search: listening... matched "boAt"');
+      });
+
+      // Header Wishlist, Notifications, Account & Seller CTA
+      document.getElementById('wishlist-btn').addEventListener('click', () => {
+        const wished = PRODUCTS.filter(p => wishlist.has(p.id));
+        if (!wished.length) { showToast('Your wishlist is empty'); return; }
+        document.getElementById('collections-grid').innerHTML = wished.map(p => renderProductCard(p, false)).join('');
+        document.getElementById('active-filter-banner').hidden = false;
+        document.getElementById('active-filter-text').textContent = `Showing Wishlist (${wished.length} items)`;
+        document.getElementById('collections-section').scrollIntoView({ behavior: 'smooth' });
+      });
+      document.getElementById('notifications-btn').addEventListener('click', () => {
+        showToast('2 updates: Order #GKB-2026-90412 is Out for Delivery • Flash Sale ends today');
+      });
+      document.getElementById('seller-register-btn').addEventListener('click', () => {
+        showToast('Seller KYC & GST onboarding portal opening...');
+      });
+
+      renderGrids();
       renderCart();
     })();
   </script>

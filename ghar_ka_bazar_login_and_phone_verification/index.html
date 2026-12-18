@@ -1,0 +1,492 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Phone Verification — Ghar Ka Bazar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1769FF',
+        'on-primary': '#FFFFFF',
+        'deep-blue': '#123B78',
+        'on-deep-blue': '#FFFFFF',
+        'secondary-blue': '#EAF2FF',
+        'on-secondary-blue': '#123B78',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-secondary': '#F5F7FB',
+        'on-surface-secondary': '#677283',
+        'surface-container': '#EFF0FC',
+        'on-surface-container': '#172033',
+        'outline': '#E1E2EE',
+        'outline-variant': '#C5C6D2',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#E8F8F0',
+        'on-success-container': '#0E6240',
+        'warning': '#F5A623',
+        'on-warning': '#172033',
+        'error': '#E5484D',
+        'on-error': '#181818',
+        'error-container': '#FDECEC',
+        'on-error-container': '#93000A',
+        'premium-accent': '#FFB547',
+        'on-premium-accent': '#172033',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section-sm': '32px',
+        'section-lg': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'hindi-display': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-secondary text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Auth Header -->
+    <header class="bg-surface border-b border-outline">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-3.5 flex items-center justify-between gap-4">
+        <a href="../home/GharKaBazarHome.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 10.5L12 3L21 10.5V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M9 21V13H15V21" stroke="#FFB547" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-none" data-design-text-token="headline-sm">Ghar Ka Bazar</span>
+            <span class="font-label text-label-sm text-on-surface-secondary mt-0.5" data-design-text-token="label-sm">हर घर की पसंद, एक ही बाज़ार!</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-3">
+          <button id="auth-lang-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-outline bg-surface hover:bg-secondary-blue text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">translate</span>
+            <span data-design-text-token="label-md">EN / हिं</span>
+          </button>
+          <a href="../home/GharKaBazarHome.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-outline bg-surface hover:bg-surface-secondary text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Back to Store</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Centered Auth Container -->
+    <main class="flex-1 flex items-center justify-center p-gutter-lg lg:p-page-margin">
+      <div class="w-full max-w-4xl rounded-lg bg-surface border border-outline shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+        <!-- Left Brand & Trust Panel -->
+        <section aria-label="Ghar Ka Bazar benefits" class="lg:col-span-5 bg-deep-blue text-on-deep-blue p-6 sm:p-8 flex flex-col justify-between gap-8">
+          <div class="flex flex-col gap-3">
+            <span class="inline-flex self-start px-2.5 py-1 rounded-sm bg-premium-accent text-on-premium-accent font-label text-label-sm" data-design-text-token="label-sm">
+              SECURE SIGN IN
+            </span>
+            <h1 id="auth-hero-title" class="font-headline text-headline-lg text-on-deep-blue text-balance" data-design-text-token="headline-lg">
+              Welcome to Ghar Ka Bazar
+            </h1>
+            <p id="auth-hero-desc" class="font-body text-body-md text-secondary-blue text-pretty" data-design-text-token="body-md">
+              Sign in with your Indian mobile number or email to track orders, manage delivery addresses, and earn Rewards.
+            </p>
+          </div>
+
+          <ul class="flex flex-col gap-3.5">
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-xl text-premium-accent shrink-0" aria-hidden="true">verified_user</span>
+              <div>
+                <div class="font-title text-title-md text-on-deep-blue" data-design-text-token="title-md">OTP &amp; 2FA Protected</div>
+                <div class="font-body text-body-sm text-secondary-blue" data-design-text-token="body-sm">Instant +91 SMS verification with rate-limited security.</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-xl text-premium-accent shrink-0" aria-hidden="true">local_shipping</span>
+              <div>
+                <div class="font-title text-title-md text-on-deep-blue" data-design-text-token="title-md">Real-Time Order Alerts</div>
+                <div class="font-body text-body-sm text-secondary-blue" data-design-text-token="body-sm">SMS &amp; WhatsApp updates from dispatch to doorstep.</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-xl text-premium-accent shrink-0" aria-hidden="true">loyalty</span>
+              <div>
+                <div class="font-title text-title-md text-on-deep-blue" data-design-text-token="title-md">Ghar Ka Bazar Rewards</div>
+                <div class="font-body text-body-sm text-secondary-blue" data-design-text-token="body-sm">Earn points on every UPI, card, or COD purchase.</div>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Right Interactive Auth & Phone Number System -->
+        <section aria-label="Authentication form" class="lg:col-span-7 p-6 sm:p-8 flex flex-col gap-6">
+
+          <!-- Mode Switcher Tabs -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Sign in methods" class="flex flex-wrap items-center gap-2 border-b border-outline pb-3">
+              <button role="tab" type="button" data-auth-tab="otp" aria-selected="true" class="auth-tab px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Mobile + OTP</span>
+              </button>
+              <button role="tab" type="button" data-auth-tab="email" aria-selected="false" class="auth-tab px-3.5 py-2 rounded-full bg-surface-secondary text-on-surface-secondary hover:bg-secondary-blue hover:text-on-secondary-blue font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Email &amp; Password</span>
+              </button>
+              <button role="tab" type="button" data-auth-tab="add-phone" aria-selected="false" class="auth-tab px-3.5 py-2 rounded-full bg-surface-secondary text-on-surface-secondary hover:bg-secondary-blue hover:text-on-secondary-blue font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Add Phone Number</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL 1: MOBILE + OTP LOGIN -->
+          <form id="form-otp" class="auth-panel flex flex-col gap-4" novalidate>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Sign in with Indian Mobile Number</h2>
+              <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">We will send a 6-digit one-time password via SMS.</p>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Mobile Number</span>
+              <div class="flex items-center rounded border border-outline-variant bg-surface focus-within:border-primary focus-within:ring-2 focus-within:ring-secondary-blue overflow-hidden">
+                <span class="px-3.5 py-2.5 bg-surface-secondary border-r border-outline font-label text-label-md text-on-surface tabular-nums">+91</span>
+                <input id="login-phone-input" type="tel" maxlength="10" inputmode="numeric" placeholder="98765 43210" class="w-full border-0 bg-transparent px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:ring-0 focus:outline-none tabular-nums">
+              </div>
+              <span id="login-phone-error" hidden role="alert" class="font-body text-body-sm text-on-error-container bg-error-container px-2.5 py-1 rounded-sm">Please enter a valid 10-digit Indian mobile number starting with 6–9.</span>
+            </label>
+
+            <!-- OTP Verification Step (Revealed after Send OTP) -->
+            <div id="login-otp-step" hidden class="flex flex-col gap-3 p-4 rounded-md bg-surface-secondary border border-outline">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">Enter 6-Digit OTP</span>
+                <button id="resend-otp-btn" type="button" disabled class="font-label text-label-sm text-deep-blue disabled:text-on-surface-secondary tabular-nums">Resend in 30s</button>
+              </div>
+              <input id="login-otp-input" type="text" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit code (e.g. 482910)" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface tracking-widest tabular-nums focus:border-primary focus:ring-2 focus:ring-secondary-blue">
+              <p class="font-body text-body-sm text-on-surface-secondary">OTP expires in 5 minutes.</p>
+            </div>
+
+            <button id="otp-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-deep-blue transition-colors duration-state-change">
+              <span id="otp-btn-label" data-design-text-token="label-lg">Send OTP</span>
+            </button>
+          </form>
+
+          <!-- PANEL 2: EMAIL & PASSWORD LOGIN -->
+          <form id="form-email" hidden class="auth-panel flex flex-col gap-4" novalidate>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Sign in with Email &amp; Password</h2>
+              <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Access your Ghar Ka Bazar customer or seller account.</p>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Address</span>
+              <input id="login-email-input" type="email" placeholder="priya.sharma@example.in" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-2 focus:ring-secondary-blue">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</span>
+                <button id="forgot-pw-btn" type="button" class="font-label text-label-sm text-deep-blue hover:text-primary">Forgot Password?</button>
+              </div>
+              <div class="relative flex items-center">
+                <input id="login-password-input" type="password" placeholder="Enter your password" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 pr-11 font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-2 focus:ring-secondary-blue">
+                <button id="toggle-pw-vis" type="button" aria-label="Show password" class="absolute right-3 text-on-surface-secondary hover:text-on-surface">
+                  <span class="material-symbols-outlined text-xl" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-deep-blue transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Sign In Securely</span>
+            </button>
+          </form>
+
+          <!-- PANEL 3: ADD / LINK PHONE NUMBER SYSTEM -->
+          <form id="form-add-phone" hidden class="auth-panel flex flex-col gap-4" novalidate>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Add &amp; Verify Mobile Number</h2>
+              <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Link a +91 phone number for instant OTP login, COD eligibility, and delivery updates.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full Name</span>
+                <input id="add-phone-name" type="text" placeholder="Priya Sharma" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Number Type</span>
+                <select id="add-phone-type" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md">
+                  <option value="Primary">Primary Mobile</option>
+                  <option value="Secondary">Alternate / Family</option>
+                  <option value="Delivery">Delivery Contact</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">New Indian Mobile Number</span>
+              <div class="flex items-center rounded border border-outline-variant bg-surface focus-within:border-primary focus-within:ring-2 focus-within:ring-secondary-blue overflow-hidden">
+                <span class="px-3.5 py-2.5 bg-surface-secondary border-r border-outline font-label text-label-md text-on-surface tabular-nums">+91</span>
+                <input id="add-phone-number" type="tel" maxlength="10" inputmode="numeric" placeholder="98110 22334" class="w-full border-0 bg-transparent px-3.5 py-2.5 font-body text-body-md text-on-surface focus:ring-0 focus:outline-none tabular-nums">
+              </div>
+              <span id="add-phone-error" hidden role="alert" class="font-body text-body-sm text-on-error-container bg-error-container px-2.5 py-1 rounded-sm">Enter a valid 10-digit Indian mobile number.</span>
+            </label>
+
+            <label class="inline-flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" checked class="rounded text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface-secondary">Enable WhatsApp &amp; SMS order tracking alerts</span>
+            </label>
+
+            <div id="add-phone-otp-box" hidden class="p-3.5 rounded bg-surface-secondary border border-outline flex flex-col gap-2">
+              <span class="font-label text-label-sm text-on-surface">Verification OTP sent to +91 <span id="add-phone-echo" class="tabular-nums"></span></span>
+              <input id="add-phone-otp" type="text" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit OTP" class="rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md tabular-nums">
+            </div>
+
+            <button id="add-phone-submit" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-deep-blue transition-colors duration-state-change">
+              <span id="add-phone-btn-label" data-design-text-token="label-lg">Verify &amp; Add Phone Number</span>
+            </button>
+          </form>
+
+          <!-- Divider & Google Alternative -->
+          <div class="flex items-center gap-3">
+            <div class="flex-1 h-px bg-outline"></div>
+            <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">OR CONTINUE WITH</span>
+            <div class="flex-1 h-px bg-outline"></div>
+          </div>
+
+          <button id="google-signin-btn" type="button" class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded border border-outline bg-surface hover:bg-surface-secondary text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"></path>
+              <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.3 7.3 24 12 24z"></path>
+              <path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.3C.5 8.2 0 10.1 0 12s.5 3.8 1.3 5.4l4-3.1z"></path>
+              <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"></path>
+            </svg>
+            <span data-design-text-token="label-md">Continue with Google</span>
+          </button>
+
+          <p class="font-body text-body-sm text-on-surface-secondary text-center text-pretty" data-design-text-token="body-sm">
+            By continuing, you agree to Ghar Ka Bazar&#39;s Terms of Use and DPDP Privacy Policy.
+          </p>
+
+        </section>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast-banner" hidden class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-deep-blue text-on-deep-blue shadow-lg font-label text-label-md" role="status"></div>
+
+  <script>
+    (function() {
+      let otpSent = false;
+      let addPhoneOtpSent = false;
+      let resendTimer = null;
+      let isHindi = false;
+
+      function showToast(msg) {
+        const el = document.getElementById('toast-banner');
+        el.textContent = msg;
+        el.hidden = false;
+        clearTimeout(el._t);
+        el._t = setTimeout(() => { el.hidden = true; }, 2800);
+      }
+
+      // Tab switching
+      document.querySelectorAll('.auth-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-auth-tab');
+          document.querySelectorAll('.auth-tab').forEach(t => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'auth-tab px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change'
+              : 'auth-tab px-3.5 py-2 rounded-full bg-surface-secondary text-on-surface-secondary hover:bg-secondary-blue hover:text-on-secondary-blue font-label text-label-md transition-colors duration-state-change';
+          });
+          document.getElementById('form-otp').hidden = target !== 'otp';
+          document.getElementById('form-email').hidden = target !== 'email';
+          document.getElementById('form-add-phone').hidden = target !== 'add-phone';
+        });
+      });
+
+      function startOtpCountdown() {
+        let sec = 30;
+        const resendBtn = document.getElementById('resend-otp-btn');
+        resendBtn.disabled = true;
+        resendBtn.textContent = `Resend in ${sec}s`;
+        clearInterval(resendTimer);
+        resendTimer = setInterval(() => {
+          sec--;
+          if (sec <= 0) {
+            clearInterval(resendTimer);
+            resendBtn.disabled = false;
+            resendBtn.textContent = 'Resend OTP';
+          } else {
+            resendBtn.textContent = `Resend in ${sec}s`;
+          }
+        }, 1000);
+      }
+
+      document.getElementById('resend-otp-btn').addEventListener('click', () => {
+        const phone = document.getElementById('login-phone-input').value.replace(/\s+/g, '');
+        if (/^[6-9][0-9]{9}$/.test(phone)) {
+          showToast(`New 6-digit OTP sent to +91 ${phone}`);
+          startOtpCountdown();
+        }
+      });
+
+      // Mobile + OTP flow
+      document.getElementById('form-otp').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phone = document.getElementById('login-phone-input').value.replace(/\s+/g, '');
+        const err = document.getElementById('login-phone-error');
+        if (!/^[6-9][0-9]{9}$/.test(phone)) {
+          err.hidden = false;
+          return;
+        }
+        err.hidden = true;
+
+        if (!otpSent) {
+          otpSent = true;
+          document.getElementById('login-otp-step').hidden = false;
+          document.getElementById('otp-btn-label').textContent = 'Verify & Sign In';
+          showToast(`6-digit OTP sent to +91 ${phone}`);
+          startOtpCountdown();
+        } else {
+          const otp = document.getElementById('login-otp-input').value.trim();
+          if (!/^[0-9]{6}$/.test(otp)) {
+            showToast('Please enter the 6-digit OTP');
+            return;
+          }
+          showToast('Signed in! Redirecting to your Ghar Ka Bazar account...');
+        }
+      });
+
+      // Email & Password flow
+      document.getElementById('toggle-pw-vis').addEventListener('click', () => {
+        const pw = document.getElementById('login-password-input');
+        const icon = document.getElementById('toggle-pw-vis').querySelector('span');
+        if (pw.type === 'password') { pw.type = 'text'; icon.textContent = 'visibility_off'; }
+        else { pw.type = 'password'; icon.textContent = 'visibility'; }
+      });
+      document.getElementById('forgot-pw-btn').addEventListener('click', () => {
+        showToast('Password reset link sent to your registered email');
+      });
+      document.getElementById('form-email').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email-input').value.trim();
+        const pw = document.getElementById('login-password-input').value;
+        if (!email || pw.length < 6) {
+          showToast('Enter a valid email and password (6+ chars)');
+          return;
+        }
+        showToast('Signed in securely with Email & Password');
+      });
+
+      // Add Phone Number flow
+      document.getElementById('form-add-phone').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phone = document.getElementById('add-phone-number').value.replace(/\s+/g, '');
+        const err = document.getElementById('add-phone-error');
+        if (!/^[6-9][0-9]{9}$/.test(phone)) {
+          err.hidden = false;
+          return;
+        }
+        err.hidden = true;
+        if (!addPhoneOtpSent) {
+          addPhoneOtpSent = true;
+          document.getElementById('add-phone-echo').textContent = phone;
+          document.getElementById('add-phone-otp-box').hidden = false;
+          document.getElementById('add-phone-btn-label').textContent = 'Confirm & Link Phone Number';
+          showToast(`Verification OTP sent to +91 ${phone}`);
+        } else {
+          const otp = document.getElementById('add-phone-otp').value.trim();
+          if (!/^[0-9]{6}$/.test(otp)) {
+            showToast('Enter the 6-digit verification OTP');
+            return;
+          }
+          showToast(`+91 ${phone} verified and linked to your account!`);
+        }
+      });
+
+      // Google Sign-In & Language Toggle
+      document.getElementById('google-signin-btn').addEventListener('click', () => {
+        showToast('Continuing with Google Sign-In...');
+      });
+      document.getElementById('auth-lang-btn').addEventListener('click', () => {
+        isHindi = !isHindi;
+        document.getElementById('auth-hero-title').textContent = isHindi
+          ? 'घर का बाज़ार में आपका स्वागत है'
+          : 'Welcome to Ghar Ka Bazar';
+        document.getElementById('auth-hero-desc').textContent = isHindi
+          ? 'ऑर्डर ट्रैक करने, डिलीवरी पते सहेजने और रिवॉर्ड्स पाने के लिए अपने +91 मोबाइल नंबर या ईमेल से साइन इन करें।'
+          : 'Sign in with your Indian mobile number or email to track orders, manage delivery addresses, and earn Rewards.';
+      });
+    })();
+  </script>
+
+
+</body></html>
