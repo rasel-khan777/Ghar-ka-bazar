@@ -1,0 +1,1033 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Listing &amp; Advanced Search — Ghar Ka Bazar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1769FF',
+        'on-primary': '#FFFFFF',
+        'deep-blue': '#123B78',
+        'on-deep-blue': '#FFFFFF',
+        'secondary-blue': '#EAF2FF',
+        'on-secondary-blue': '#123B78',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-secondary': '#F5F7FB',
+        'on-surface-secondary': '#677283',
+        'surface-container': '#EFF0FC',
+        'on-surface-container': '#172033',
+        'outline': '#E1E2EE',
+        'outline-variant': '#C5C6D2',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#E8F8F0',
+        'on-success-container': '#0E6240',
+        'warning': '#F5A623',
+        'on-warning': '#172033',
+        'error': '#E5484D',
+        'on-error': '#181818',
+        'error-container': '#FDECEC',
+        'on-error-container': '#93000A',
+        'premium-accent': '#FFB547',
+        'on-premium-accent': '#172033',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section-sm': '32px',
+        'section-lg': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'hindi-display': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface-secondary text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Announcement Bar (Shell Parity) -->
+    <div class="bg-deep-blue text-on-deep-blue py-2 px-gutter-lg lg:px-page-margin">
+      <div class="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-4">
+          <span class="inline-flex items-center gap-1.5 font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-base text-premium-accent" aria-hidden="true">local_shipping</span>
+            <span id="announcement-delivery">Free delivery on orders above ₹499</span>
+          </span>
+          <span class="hidden md:inline-block font-body text-body-sm text-secondary-blue" data-design-text-token="body-sm">
+            हर घर की पसंद, एक ही बाज़ार!
+          </span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="../home/GharKaBazarHome.html#flash-deals" class="font-label text-label-md text-on-deep-blue hover:text-premium-accent transition-colors duration-state-change" data-design-text-token="label-md">Today&#39;s Deals</a>
+          <a href="../home/GharKaBazarHome.html#seller-cta" class="font-label text-label-md text-on-deep-blue hover:text-premium-accent transition-colors duration-state-change" data-design-text-token="label-md">Become a Seller</a>
+          <span class="hidden sm:inline-flex items-center gap-1 font-body text-body-sm text-secondary-blue" data-design-text-token="body-sm">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">support_agent</span>
+            <span>+91 1800-120-4500</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Sticky Header (Shell Parity) -->
+    <header class="bg-surface border-b border-outline sticky top-0 z-40">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-3 flex flex-wrap items-center justify-between gap-4">
+        <!-- Brand Logo -->
+        <a href="../home/GharKaBazarHome.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 10.5L12 3L21 10.5V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M9 21V13H15V21" stroke="#FFB547" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-none" data-design-text-token="headline-sm">Ghar Ka Bazar</span>
+            <span class="font-label text-label-sm text-on-surface-secondary mt-0.5" data-design-text-token="label-sm">India&#39;s Marketplace</span>
+          </div>
+        </a>
+
+        <!-- Delivery PIN Selector -->
+        <button id="open-pin-modal" type="button" class="hidden md:inline-flex items-center gap-2 px-3 py-2 rounded bg-surface-secondary border border-outline hover:border-primary transition-colors duration-state-change text-left">
+          <span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">location_on</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-secondary leading-none" data-design-text-token="label-sm">Deliver to</span>
+            <span id="header-pin-label" class="font-label text-label-md text-on-surface tabular-nums mt-0.5" data-design-text-token="label-md">110001 • New Delhi</span>
+          </div>
+        </button>
+
+        <!-- Search Bar with Live Suggestions -->
+        <div class="relative flex-1 min-w-[240px] max-w-xl">
+          <div class="flex items-center rounded border border-outline-variant bg-surface-secondary focus-within:bg-surface focus-within:border-primary focus-within:ring-2 focus-within:ring-secondary-blue transition-colors duration-state-change">
+            <span class="pl-3.5 text-on-surface-secondary" aria-hidden="true">
+              <span class="material-symbols-outlined text-xl">search</span>
+            </span>
+            <input id="marketplace-search" type="search" placeholder="Search smartphones, laptops, kurtas, groceries..." autocomplete="off" class="w-full border-0 bg-transparent px-3 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:ring-0 focus:outline-none">
+            <button id="voice-search-btn" type="button" aria-label="Voice search" class="px-2.5 py-2 text-on-surface-secondary hover:text-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">mic</span>
+            </button>
+            <button id="search-submit-btn" type="button" class="mr-1 px-4 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md hover:bg-deep-blue transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Search</span>
+            </button>
+          </div>
+          <!-- Live Search Suggestions Dropdown -->
+          <div id="search-suggestions" hidden class="absolute left-0 right-0 top-full mt-1.5 rounded-md bg-surface border border-outline shadow-lg z-50 p-2 flex flex-col gap-1">
+            <div class="px-3 py-1 font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Matching Products &amp; Brands</div>
+            <div id="search-suggestions-list" class="flex flex-col gap-1"></div>
+          </div>
+        </div>
+
+        <!-- Global Header Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="lang-toggle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-outline bg-surface hover:bg-secondary-blue text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">translate</span>
+            <span id="lang-label" data-design-text-token="label-md">EN / हिं</span>
+          </button>
+
+          <button id="wishlist-btn" type="button" aria-label="Wishlist" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline hover:bg-secondary-blue text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">favorite</span>
+            <span id="wishlist-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+          </button>
+
+          <button id="notifications-btn" type="button" aria-label="Notifications" class="relative hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline hover:bg-secondary-blue text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-1.5 right-2 inline-block w-2.5 h-2.5 rounded-full bg-error"></span>
+          </button>
+
+          <button id="account-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded border border-outline bg-surface hover:bg-secondary-blue text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md">Account</span>
+          </button>
+
+          <button id="open-cart-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="relative inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-deep-blue transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">shopping_cart</span>
+            <span data-design-text-token="label-lg">Cart</span>
+            <span id="header-cart-count" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-premium-accent text-on-premium-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Category Navigation -->
+      <nav aria-label="Main categories" class="bg-surface border-t border-outline">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button type="button" data-cat="all" class="cat-nav-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-blue text-on-secondary-blue font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">apps</span>
+            <span data-design-text-token="label-md">All Categories</span>
+          </button>
+          <button type="button" data-cat="mobiles" class="cat-nav-btn shrink-0 px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Mobiles &amp; Tablets</span>
+          </button>
+          <button type="button" data-cat="electronics" class="cat-nav-btn shrink-0 px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Electronics</span>
+          </button>
+          <button type="button" data-cat="computers" class="cat-nav-btn shrink-0 px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Computers &amp; Laptops</span>
+          </button>
+          <button type="button" data-cat="fashion" class="cat-nav-btn shrink-0 px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Fashion</span>
+          </button>
+          <button type="button" data-cat="home" class="cat-nav-btn shrink-0 px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Home &amp; Kitchen</span>
+          </button>
+          <button type="button" data-cat="grocery" class="cat-nav-btn shrink-0 px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Grocery &amp; Daily Needs</span>
+          </button>
+          <button type="button" data-cat="appliances" class="cat-nav-btn shrink-0 px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Appliances</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Product Listing & Advanced Search Workspace -->
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl flex flex-col gap-5">
+
+      <!-- Breadcrumb & Results Summary Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-col gap-1">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-body text-body-sm text-on-surface-secondary">
+            <a href="../home/GharKaBazarHome.html" class="hover:text-deep-blue" data-design-text-token="body-sm">Home</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Product Discovery</span>
+          </nav>
+          <h1 id="listing-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            All Marketplace Products
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="mobile-filter-toggle" type="button" class="lg:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface border border-outline font-label text-label-md text-on-surface hover:border-primary">
+            <span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-md">Filters</span>
+          </button>
+          <span id="results-count-label" class="font-body text-body-md text-on-surface-secondary tabular-nums" data-design-text-token="body-md">
+            Showing 10 of 10 products
+          </span>
+        </div>
+      </div>
+
+      <!-- Two-Column Layout: Left Filter Sidebar + Right Product Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Sidebar: Advanced Filters -->
+        <aside id="filters-sidebar" aria-label="Product filters" class="hidden lg:block lg:col-span-3 rounded-lg bg-surface border border-outline p-5 flex flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-outline pb-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">filter_list</span>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Filters</h2>
+            </div>
+            <button id="clear-all-filters" type="button" class="font-label text-label-md text-deep-blue hover:text-primary" data-design-text-token="label-md">
+              Clear All
+            </button>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="flex flex-col gap-2.5 border-b border-outline pb-4">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Category</h3>
+            <div class="flex flex-col gap-2">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="radio" name="filter-category" value="all" checked class="text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">All Categories</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="radio" name="filter-category" value="mobiles" class="text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Mobiles &amp; Tablets</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="radio" name="filter-category" value="electronics" class="text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Electronics &amp; TVs</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="radio" name="filter-category" value="computers" class="text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Computers &amp; Laptops</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="radio" name="filter-category" value="fashion" class="text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Fashion &amp; Footwear</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="radio" name="filter-category" value="home" class="text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Home &amp; Kitchen</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="radio" name="filter-category" value="appliances" class="text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Appliances</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="radio" name="filter-category" value="grocery" class="text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Grocery &amp; Daily Needs</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Price Range Slider -->
+          <div class="flex flex-col gap-2.5 border-b border-outline pb-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Max Price</h3>
+              <span id="price-range-value" class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">Up to ₹60,000</span>
+            </div>
+            <input id="price-range-slider" type="range" min="1000" max="60000" step="500" value="60000" class="w-full accent-primary cursor-pointer">
+            <div class="flex items-center justify-between font-body text-body-sm text-on-surface-secondary tabular-nums">
+              <span>₹1,000</span>
+              <span>₹60,000</span>
+            </div>
+          </div>
+
+          <!-- Brand Filter -->
+          <div class="flex flex-col gap-2.5 border-b border-outline pb-4">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Brand</h3>
+            <div class="flex flex-col gap-2">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" value="Samsung" class="brand-checkbox rounded text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Samsung</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" value="boAt" class="brand-checkbox rounded text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">boAt</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" value="Lenovo" class="brand-checkbox rounded text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Lenovo</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" value="Prestige" class="brand-checkbox rounded text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Prestige</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" value="Fabindia" class="brand-checkbox rounded text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Fabindia</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" value="Campus" class="brand-checkbox rounded text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Campus</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" value="Tata" class="brand-checkbox rounded text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Tata Sampann</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Customer Rating -->
+          <div class="flex flex-col gap-2.5 border-b border-outline pb-4">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Customer Rating</h3>
+            <div class="flex flex-col gap-2">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="radio" name="filter-rating" value="0" checked class="text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Any Rating</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="radio" name="filter-rating" value="4.5" class="text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">4.5★ &amp; above</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="radio" name="filter-rating" value="4.0" class="text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">4.0★ &amp; above</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Discount & Delivery -->
+          <div class="flex flex-col gap-2.5">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Offers &amp; Delivery</h3>
+            <label class="inline-flex items-center gap-2.5 cursor-pointer">
+              <input id="filter-discount-40" type="checkbox" class="rounded text-primary focus:ring-primary">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">40% OFF or more</span>
+            </label>
+            <label class="inline-flex items-center gap-2.5 cursor-pointer">
+              <input id="filter-express" type="checkbox" class="rounded text-primary focus:ring-primary">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Express 1-Day Delivery</span>
+            </label>
+            <label class="inline-flex items-center gap-2.5 cursor-pointer">
+              <input id="filter-cod" type="checkbox" class="rounded text-primary focus:ring-primary">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cash on Delivery Eligible</span>
+            </label>
+          </div>
+        </aside>
+
+        <!-- Right Column: Sort Bar, Active Chips, Product Grid -->
+        <div class="lg:col-span-9 flex flex-col gap-4">
+
+          <!-- Sort & View Bar -->
+          <div class="rounded-lg bg-surface border border-outline p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-label text-label-md text-on-surface-secondary" data-design-text-token="label-md">Sort by:</span>
+              <button type="button" data-sort="relevance" class="sort-btn px-3 py-1.5 rounded-full bg-secondary-blue text-on-secondary-blue font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Relevance</span>
+              </button>
+              <button type="button" data-sort="popularity" class="sort-btn px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Popularity</span>
+              </button>
+              <button type="button" data-sort="price-asc" class="sort-btn px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Price: Low to High</span>
+              </button>
+              <button type="button" data-sort="price-desc" class="sort-btn px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Price: High to Low</span>
+              </button>
+              <button type="button" data-sort="rating" class="sort-btn px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Best Rated</span>
+              </button>
+              <button type="button" data-sort="discount" class="sort-btn px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Highest Discount</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Filter Chips Bar -->
+          <div id="active-chips-bar" hidden class="flex flex-wrap items-center gap-2">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Compare Tray (Visible when >= 1 product selected for comparison) -->
+          <div id="compare-tray" hidden class="rounded-lg bg-deep-blue text-on-deep-blue p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-lg text-premium-accent" aria-hidden="true">compare_arrows</span>
+              <span id="compare-count-text" class="font-label text-label-md" data-design-text-token="label-md">0 products selected to compare (max 4)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="clear-compare-btn" type="button" class="px-3 py-1.5 rounded bg-surface/10 text-on-deep-blue font-label text-label-sm hover:bg-surface/20">Clear</button>
+              <button id="open-compare-modal" type="button" class="px-4 py-1.5 rounded bg-premium-accent text-on-premium-accent font-label text-label-md hover:bg-surface hover:text-on-surface transition-colors duration-state-change">Compare Now</button>
+            </div>
+          </div>
+
+          <!-- Product Results Grid -->
+          <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch">
+            <!-- Rendered dynamically -->
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="bg-deep-blue text-on-deep-blue mt-auto">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="flex flex-col gap-3">
+          <div class="font-headline text-headline-sm text-on-deep-blue" data-design-text-token="headline-sm">Ghar Ka Bazar</div>
+          <p class="font-body text-body-sm text-secondary-blue" data-design-text-token="body-sm">
+            हर घर की पसंद, एक ही बाज़ार! Empowering Indian shoppers and independent sellers across every state and union territory.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <h3 class="font-title text-title-md text-on-deep-blue mb-1" data-design-text-token="title-md">Marketplace</h3>
+          <a href="../home/GharKaBazarHome.html" class="font-body text-body-sm text-secondary-blue hover:text-on-deep-blue" data-design-text-token="body-sm">About Ghar Ka Bazar</a>
+          <a href="../home/GharKaBazarHome.html#seller-cta" class="font-body text-body-sm text-secondary-blue hover:text-on-deep-blue" data-design-text-token="body-sm">Sell on Ghar Ka Bazar</a>
+          <a href="#" class="font-body text-body-sm text-secondary-blue hover:text-on-deep-blue" data-design-text-token="body-sm">Careers</a>
+          <a href="#" class="font-body text-body-sm text-secondary-blue hover:text-on-deep-blue" data-design-text-token="body-sm">Help Center &amp; FAQs</a>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <h3 class="font-title text-title-md text-on-deep-blue mb-1" data-design-text-token="title-md">Policies &amp; Compliance</h3>
+          <a href="#" class="font-body text-body-sm text-secondary-blue hover:text-on-deep-blue" data-design-text-token="body-sm">Privacy Policy (DPDP)</a>
+          <a href="#" class="font-body text-body-sm text-secondary-blue hover:text-on-deep-blue" data-design-text-token="body-sm">Return &amp; Refund Policy</a>
+          <a href="#" class="font-body text-body-sm text-secondary-blue hover:text-on-deep-blue" data-design-text-token="body-sm">Shipping &amp; Cancellation</a>
+          <a href="#" class="font-body text-body-sm text-secondary-blue hover:text-on-deep-blue" data-design-text-token="body-sm">Terms &amp; Consumer Rights</a>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-on-deep-blue" data-design-text-token="title-md">Get Deal Alerts</h3>
+          <form id="newsletter-form" class="flex items-center gap-2">
+            <input id="newsletter-email" type="email" required placeholder="Enter email address" class="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-secondary focus:outline-none focus:ring-2 focus:ring-premium-accent">
+            <button type="submit" class="shrink-0 px-3.5 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-premium-accent hover:text-on-premium-accent transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Join</span>
+            </button>
+          </form>
+          <p id="newsletter-feedback" hidden class="font-body text-body-sm text-premium-accent" data-design-text-token="body-sm"></p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="px-2 py-0.5 rounded-sm bg-surface text-on-surface font-label text-label-sm" data-design-text-token="label-sm">UPI</span>
+            <span class="px-2 py-0.5 rounded-sm bg-surface text-on-surface font-label text-label-sm" data-design-text-token="label-sm">RuPay</span>
+            <span class="px-2 py-0.5 rounded-sm bg-surface text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Visa</span>
+            <span class="px-2 py-0.5 rounded-sm bg-surface text-on-surface font-label text-label-sm" data-design-text-token="label-sm">COD</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Product Comparison Modal -->
+  <div id="compare-modal-backdrop" hidden class="fixed inset-0 bg-on-surface/50 z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl rounded-lg bg-surface border border-outline p-5 shadow-xl flex flex-col gap-4 max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-outline pb-3">
+        <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Compare Products Side-by-Side</h2>
+        <button id="close-compare-modal" type="button" aria-label="Close comparison" class="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-surface-secondary">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="compare-table-container" class="overflow-x-auto"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Cart Drawer (Shell Parity) -->
+  <div id="cart-drawer-backdrop" hidden class="fixed inset-0 bg-on-surface/50 z-50 flex justify-end">
+    <aside aria-label="Shopping Cart" class="w-full max-w-md bg-surface min-h-[1024px] flex flex-col border-l border-outline shadow-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-4 border-b border-outline flex items-center justify-between">
+        <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Your Shopping Cart</h2>
+        <button id="close-cart-btn" type="button" aria-label="Close cart" class="w-9 h-9 rounded-full border border-outline flex items-center justify-center hover:bg-surface-secondary">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 flex flex-col gap-3"></div>
+      <div class="p-4 border-t border-outline bg-surface-secondary flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <input id="coupon-input" type="text" placeholder="Coupon code (try GHAR10)" class="flex-1 rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface">
+          <button id="apply-coupon-btn" type="button" class="px-3.5 py-2 rounded bg-secondary-blue text-on-secondary-blue font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Apply</span>
+          </button>
+        </div>
+        <div id="coupon-status" hidden class="font-body text-body-sm text-on-success-container bg-success-container px-2.5 py-1 rounded-sm" data-design-text-token="body-sm"></div>
+        <div class="flex items-center justify-between font-body text-body-md text-on-surface-secondary">
+          <span>Subtotal (incl. GST)</span>
+          <span id="cart-subtotal" class="tabular-nums">₹0</span>
+        </div>
+        <div class="flex items-center justify-between font-title text-title-lg text-on-surface">
+          <span>Payable Total</span>
+          <span id="cart-total" class="tabular-nums">₹0</span>
+        </div>
+        <button id="checkout-btn" type="button" class="w-full py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-deep-blue transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Proceed to Checkout</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- PIN Code Checker Modal (Shell Parity) -->
+  <div id="pin-modal-backdrop" hidden class="fixed inset-0 bg-on-surface/50 z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-lg bg-surface border border-outline p-5 shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Check Delivery PIN Code</h3>
+        <button id="close-pin-modal" type="button" aria-label="Close PIN modal" class="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-surface-secondary">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">6-Digit Indian PIN Code</span>
+        <input id="pin-input" type="text" maxlength="6" inputmode="numeric" placeholder="e.g. 400001" class="rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface">
+      </label>
+      <p id="pin-result" class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Enter your PIN code to check express delivery &amp; COD eligibility.</p>
+      <button id="save-pin-btn" type="button" class="w-full py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-deep-blue transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Update Location</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast-banner" hidden class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-deep-blue text-on-deep-blue shadow-lg font-label text-label-md" role="status"></div>
+
+  <script data-stitch-original-script="1848d149a7257db8===../../images/prod_smartphone.jpg|||9747a8f2a7a97726===../../images/prod_laptop.jpg|||36342010f1f9f8f2===../../images/prod_smart_tv.jpg|||81101f63adfd8436===../../images/prod_headphones.jpg|||620d2a843d3a597d===../../images/prod_smartwatch.jpg|||600af72e9e98c764===../../images/prod_airfryer.jpg|||f915035cd79bdbfc===../../images/prod_kurta.jpg|||4bd4bbfc48d38abd===../../images/prod_sneakers.jpg|||db3ab142ea5e8727===../../images/prod_mixer_grinder.jpg|||6172c55554a9406d===../../images/prod_rice_grocery.jpg">
+    (function() {
+      const PRODUCTS = [
+        { id: 'p1', sku: 'GKB-MOB-001', name: 'Galaxy Nova 5G (128GB, Midnight Blue)', brand: 'Samsung', category: 'mobiles', price: 24999, mrp: 32999, discount: 24, rating: 4.6, reviews: 1240, express: true, cod: true, warranty: '1 Year Brand Warranty', delivery: 'Tomorrow by 9 PM', specs: '6.5" AMOLED • 5000mAh • 50MP OIS', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA6hdDYIr3Ae4I-Ryp06m7gB8rABecKKqTiTycWTOerVyA_-wRbIljbEY9LXsZbZATb_hl8wn0muSjUx5kPSjrvU6IMhNnzSoomV0_iYIbOxvmhgb7tLtWd0xHqB-LwdiBFEA2rL-PvctHA1TkrgaILn45voXxGxkWh_biETt8ktky8liTMXSm2KNIgx_UklCX_aL4QitxP0OlKR-5UxYziSExcYtXHTdbJx2j_1s58YMSfyWNZ8QAzyFA', seller: 'Cloudtail India' },
+        { id: 'p9', sku: 'GKB-COM-009', name: 'IdeaPad Slim 5 Ultrabook (16GB / 512GB SSD)', brand: 'Lenovo', category: 'computers', price: 54990, mrp: 72990, discount: 25, rating: 4.7, reviews: 860, express: true, cod: false, warranty: '1 Year Onsite Warranty', delivery: 'Tomorrow by 9 PM', specs: '14" FHD IPS • Core i5 13th Gen • Backlit KB', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBOHJ3SiJRAOxy8EWK5ke7Th5r_LO90X_wpLfNTaaw4g4TGydWtGIUfoBWXWZiu0kVX5sHofvnFzOiQhBZA9mVmXsLz9BEIpDmjJQDdJpD2SEBT4WUGqoZDxZvlvFN0crRghJ0YNJIASEP03s8bMcC03GPP6BWONUg5_WZqlBjU43Btf4eBhw_WE46JfW2zG3led7UjRZspHVt5NzTI8AthapFsh46f2HL8fwKFY6klSRQZYoeK', seller: 'Lenovo Official Store' },
+        { id: 'p10', sku: 'GKB-ELE-010', name: 'Crystal 4K Ultra HD Smart LED TV (43 inch)', brand: 'Samsung', category: 'electronics', price: 28990, mrp: 45900, discount: 37, rating: 4.6, reviews: 2190, express: false, cod: true, warranty: '2 Years Comprehensive', delivery: 'Delivery in 2-3 Days', specs: '4K HDR10+ • 20W Dolby Audio • 3 HDMI', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAIpGAJoqUCbxo6pbxtX6bH5Z8mcwUmVgOakhz0W825f_MvI35UbxCqL7StYcBWji2E9R2ihjha09XBQunSOafSXa9M1BvzdrckkBydtCkasLKh1Pt3CKtvoWId6EU_hlnNvGYF2hxpVtsyLQTjxUR9gyMq0q0MNQVL3aF9oIeEQJPcnGpkaQD-MPZ_Qa0yPSj5K66JtP2AvP4DGcMWnl09VoY4b58AphEX3EXHsz8CQVkttNDfmGrE', seller: 'Samsung India Direct' },
+        { id: 'p2', sku: 'GKB-ELE-002', name: 'boAt Rockerz 450 Pro ANC Headphones', brand: 'boAt', category: 'electronics', price: 1499, mrp: 3990, discount: 62, rating: 4.5, reviews: 3890, express: true, cod: true, warranty: '1 Year Brand Warranty', delivery: 'Tomorrow by 9 PM', specs: '70H Playback • Bluetooth 5.3 • ASAP Charge', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAeAm17owtk25wbYCIkxuvGMio4iL4mBG_x-Cn38QEApPVOX0s8NZk5VW2sdF3D_NyAq8X1n2RplZ_3R5Lgs_WUDMGbVxmlaifAqO-mLWZPNC3LYTY5s2nXRCrMaUT8DJxUdC-ysk691wO0ekWtObNhaWmHEqB9K1IFYhMBNwmh8j--Q7ZkIpDgExzDQG5boje7MKdFNhZyGxBIFW0S56U4wQg0VkCp4HcVtsyUI_0pb5AJIjeOFeGiuA', seller: 'Imagine Marketing' },
+        { id: 'p3', sku: 'GKB-ELE-003', name: 'AMOLED Smart Fit Watch (Navy Strap)', brand: 'boAt', category: 'electronics', price: 2299, mrp: 5999, discount: 61, rating: 4.4, reviews: 980, express: true, cod: true, warranty: '1 Year Brand Warranty', delivery: 'Tomorrow by 9 PM', specs: '1.43" AMOLED • BT Calling • IP68', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCIY6LwnNqdio35KxaWTa_EB2pTvD7HWT1AFIWRNdzJct5ntCl31g16O6b_ez1pYuNXnsPVtfB3ENI-bE_XIjI5B1Xa45Ap-TK5wMfB36MKjUMCtl-MS3lUiFnLpXvXTn7AQqExxS1O9fqenqSVzcmfEGrJyqtkd9ogZ8iMiM-ZNLuHi7ubnidH_J7WaGxpb5ynIW-Jj4IwvdGslCxCfk1-w1VTwdLwbqbw4_lAvYgoXZXblHv9m0ZhhA', seller: 'Appario Retail' },
+        { id: 'p4', sku: 'GKB-HOM-004', name: 'Prestige Digital Air Fryer 4.5L', brand: 'Prestige', category: 'home', price: 4499, mrp: 7995, discount: 44, rating: 4.7, reviews: 645, express: true, cod: true, warranty: '2 Years TTK Warranty', delivery: 'Tomorrow by 9 PM', specs: '1400W • 8 Presets • Non-Stick Basket', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBU8gxyRgMQH1592TaKPNSpw9X1BJilcY7GBU0bUz6oxnSvZdYqtmFlPTIWMLOVMS-gVqV2RnxY7o0GAQ3P5xWr6k5sQ-SQAI7frr8xIU75RsSu0Ed5AlH6JVyAFX2M3-tQyVB8qREt-dFShqQjmHVHvJM6ZNOgXO6N50TBJQjJfjnGW1MGGe_YRldAkA_NTnS0Eh5lhFLIUi-F3jpjNXsu7foJ5NCDOhUTJjEnkL5kEByGUPZRQZVj', seller: 'TTK Official' },
+        { id: 'p5', sku: 'GKB-FAS-005', name: 'Fabindia Royal Blue Cotton-Silk Kurta', brand: 'Fabindia', category: 'fashion', price: 1899, mrp: 2999, discount: 37, rating: 4.8, reviews: 412, express: false, cod: true, warranty: '7-Day Easy Exchange', delivery: 'Delivery in 2 Days', specs: '80% Cotton 20% Silk • Regular Fit', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDeXei-LjtIUUfvUWNTHCDM7P-7GbrairEBkykVb4e7igYwLK06cAqK8YaTDIDspbm3hmR2y7NXgsqdkPkx4Wq2dj7xzr4D7pjcZuqGiwhFOJ8sSZylOXw9xiWOkXRBfghrZYU0Q2C1eNHT_LIU8t0ZNcnpRSqMn03QjqYP1a551HIM2adPiYGNl-tiXCWvYtATmh6OxD6e-2PldW3eVtk50iHacXHMUlj2GPNNAEM2Zg-hhjY', seller: 'Fabindia Direct' },
+        { id: 'p6', sku: 'GKB-FAS-006', name: 'Campus Nitro Max Running Sneakers', brand: 'Campus', category: 'fashion', price: 1299, mrp: 2499, discount: 48, rating: 4.5, reviews: 2150, express: true, cod: true, warranty: '90 Days Sole Warranty', delivery: 'Tomorrow by 9 PM', specs: 'Breathable Mesh • Memory Foam Insole', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAIluyRolr0QmQjTXMD3vovH2xMC9SfqZg3aUzCaQjYJZ8WEf3poi7KpS9GnYgO80LvF7gsjNf1F3CHHkHngTr6VV5EKoAASv9HzWnxFjx-NMREY4k8w4jIyBVExujPuGYZu_YC8HsbdIv_1kQVj5bcqGOV44_Z7oA8W7mAM3vAdZExQoAA0pgiFN2y1kxWcqpwQSYccnqlePNs8QoHdL3NF52kMLPiuavyypR1cR2vjZjeOpAzFSI', seller: 'Campus Shoes' },
+        { id: 'p7', sku: 'GKB-APP-007', name: 'Prestige Iris 750W Mixer Grinder (3 Jars)', brand: 'Prestige', category: 'appliances', price: 2899, mrp: 4895, discount: 41, rating: 4.6, reviews: 1870, express: true, cod: true, warranty: '2 Years Motor Warranty', delivery: 'Tomorrow by 9 PM', specs: '750W Heavy Motor • 3 SS Jars + Juicer', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBvRu6rfNXEuH_uPlsHMkNTB3Z7R03x2TJ13Cy9-Q_hjysHIe7drjTc8PZM04bWAYL2z4QVGSEwli5kUwzK9rPFdDCuHxwElMe8cLhIoRHNsbFffZnlDGaBjzhv3T4pScqNFFGPbuE5B56Y70e0Ff9yw-Wsi7aVQUpbSmEPc37TnYGx_KO_FaAqM86tMpTJqQ1z39WXCqvD8Mu7_-aXXRD8L5r9OvGZCt2k8JBu9Xjaw6wOx_gK7-dEOu88kyU', seller: 'TTK Official' },
+        { id: 'p8', sku: 'GKB-GRO-008', name: 'Tata Sampann Aged Basmati Rice 5kg', brand: 'Tata', category: 'grocery', price: 649, mrp: 850, discount: 24, rating: 4.8, reviews: 5120, express: true, cod: true, warranty: 'Freshness Guaranteed', delivery: 'Same-Day / Tomorrow', specs: 'Extra Long Grain • 2 Years Aged', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDQYAa6OSW4E6jPiD3__X6Fas57g5KFLeaH4OCLL8vOcRymQH1P07Ty73fj8hl7UQDkwNw50pjDK8MiHmDOhfKUpkjCowTBO62aTkLnpHUM9JD1b79ekYjd0zxcH5siNJ1h_9P8AWkOIuCypG3-93UppdDEaw4zt4n_8r-O-AVd8edXtFo9TsXgFvJn109zmLkMAC7CLYVnC_GBjFyknBdTgXQw5tRExW8f9d98TwxOMG-dXGhCd44BKmuCVw', seller: 'Tata Consumer' }
+      ];
+
+      let cart = [
+        { ...PRODUCTS[3], qty: 1 },
+        { ...PRODUCTS[9], qty: 1 }
+      ];
+      let wishlist = new Set(['p1', 'p5']);
+      let compareIds = new Set();
+      let couponApplied = false;
+
+      let state = {
+        query: '',
+        category: 'all',
+        maxPrice: 60000,
+        brands: new Set(),
+        minRating: 0,
+        discount40: false,
+        expressOnly: false,
+        codOnly: false,
+        sort: 'relevance'
+      };
+
+      const formatINR = (num) => '₹' + num.toLocaleString('en-IN');
+
+      function showToast(msg) {
+        const el = document.getElementById('toast-banner');
+        el.textContent = msg;
+        el.hidden = false;
+        clearTimeout(el._t);
+        el._t = setTimeout(() => { el.hidden = true; }, 2600);
+      }
+
+      function getFilteredProducts() {
+        let list = PRODUCTS.filter(p => {
+          if (state.category !== 'all' && p.category !== state.category) return false;
+          if (p.price > state.maxPrice) return false;
+          if (state.brands.size > 0 && !state.brands.has(p.brand)) return false;
+          if (p.rating < state.minRating) return false;
+          if (state.discount40 && p.discount < 40) return false;
+          if (state.expressOnly && !p.express) return false;
+          if (state.codOnly && !p.cod) return false;
+          if (state.query) {
+            const q = state.query.toLowerCase();
+            const hay = `${p.name} ${p.brand} ${p.category} ${p.sku} ${p.specs}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (state.sort === 'popularity') list.sort((a, b) => b.reviews - a.reviews);
+        else if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+        else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+        else if (state.sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+        else if (state.sort === 'discount') list.sort((a, b) => b.discount - a.discount);
+
+        return list;
+      }
+
+      function renderActiveChips() {
+        const bar = document.getElementById('active-chips-bar');
+        const chips = [];
+        if (state.query) chips.push({ label: `Query: "${state.query}"`, key: 'query' });
+        if (state.category !== 'all') chips.push({ label: `Category: ${state.category}`, key: 'category' });
+        if (state.maxPrice < 60000) chips.push({ label: `Max: ${formatINR(state.maxPrice)}`, key: 'price' });
+        state.brands.forEach(b => chips.push({ label: `Brand: ${b}`, key: `brand:${b}` }));
+        if (state.minRating > 0) chips.push({ label: `${state.minRating}★ & above`, key: 'rating' });
+        if (state.discount40) chips.push({ label: '40%+ OFF', key: 'discount40' });
+        if (state.expressOnly) chips.push({ label: 'Express 1-Day', key: 'express' });
+        if (state.codOnly) chips.push({ label: 'COD Eligible', key: 'cod' });
+
+        if (!chips.length) { bar.hidden = true; bar.innerHTML = ''; return; }
+        bar.hidden = false;
+        bar.innerHTML = chips.map(c => `
+          <button type="button" data-remove-chip="${c.key}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-blue text-on-secondary-blue font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            <span>${c.label}</span>
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">close</span>
+          </button>
+        `).join('');
+      }
+
+      function renderProducts() {
+        const list = getFilteredProducts();
+        document.getElementById('results-count-label').textContent = `Showing ${list.length} of ${PRODUCTS.length} products`;
+        renderActiveChips();
+
+        const grid = document.getElementById('products-grid');
+        if (!list.length) {
+          grid.innerHTML = `
+            <div class="col-span-full rounded-lg bg-surface border border-outline p-10 text-center flex flex-col items-center gap-3">
+              <span class="material-symbols-outlined text-4xl text-on-surface-secondary" aria-hidden="true">search_off</span>
+              <h2 class="font-headline text-headline-sm text-on-surface">No matching products found</h2>
+              <p class="font-body text-body-md text-on-surface-secondary">Try clearing one or more filters or searching a broader term.</p>
+              <button type="button" id="empty-reset-btn" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-deep-blue">Reset All Filters</button>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = list.map(p => {
+          const inWish = wishlist.has(p.id);
+          const isCompared = compareIds.has(p.id);
+          return `
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface border border-outline p-4 flex flex-col justify-between gap-3 hover:shadow-md transition-shadow duration-state-change h-full">
+              <div class="flex flex-col gap-2.5">
+                <div class="relative rounded bg-surface-secondary overflow-hidden aspect-square flex items-center justify-center">
+                  <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">${p.discount}% OFF</span>
+                  <button type="button" data-wish="${p.id}" aria-label="Toggle wishlist" class="wish-btn absolute top-2 right-2 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center ${inWish ? 'text-error' : 'text-on-surface-secondary'} hover:text-error transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' ${inWish ? 1 : 0};" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">${p.brand}</span>
+                  <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-sm text-premium-accent" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+                    ${p.rating} (${p.reviews.toLocaleString('en-IN')})
+                  </span>
+                </div>
+
+                <h3 class="font-title text-title-md text-on-surface text-balance line-clamp-2" data-design-text-token="title-md">${p.name}</h3>
+                <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">${p.specs}</p>
+              </div>
+
+              <div class="flex flex-col gap-2.5 pt-2 border-t border-outline">
+                <div class="flex items-baseline justify-between gap-2">
+                  <div class="flex items-baseline gap-2">
+                    <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">${formatINR(p.price)}</span>
+                    <span class="font-body text-body-sm text-on-surface-secondary line-through tabular-nums" data-design-text-token="body-sm">${formatINR(p.mrp)}</span>
+                  </div>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer font-label text-label-sm text-on-surface-secondary">
+                    <input type="checkbox" data-compare="${p.id}" ${isCompared ? 'checked' : ''} class="compare-checkbox rounded text-primary focus:ring-primary">
+                    <span>Compare</span>
+                  </label>
+                </div>
+
+                <div class="flex items-center justify-between font-body text-body-sm text-on-surface-secondary">
+                  <span>${p.delivery}</span>
+                  <span>${p.cod ? 'COD Available' : 'Prepaid Only'}</span>
+                </div>
+
+                <button type="button" data-add="${p.id}" class="add-cart-btn w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-deep-blue transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                  <span data-design-text-token="label-md">Add to Cart</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function updateCompareTray() {
+        const tray = document.getElementById('compare-tray');
+        const txt = document.getElementById('compare-count-text');
+        if (compareIds.size === 0) {
+          tray.hidden = true;
+        } else {
+          tray.hidden = false;
+          txt.textContent = `${compareIds.size} product${compareIds.size > 1 ? 's' : ''} selected to compare (max 4)`;
+        }
+      }
+
+      function renderCart() {
+        const count = cart.reduce((sum, i) => sum + i.qty, 0);
+        document.getElementById('header-cart-count').textContent = count;
+        document.getElementById('wishlist-count-badge').querySelector('span').textContent = wishlist.size;
+
+        const container = document.getElementById('cart-items-container');
+        if (!cart.length) {
+          container.innerHTML = '<p class="font-body text-body-md text-on-surface-secondary text-center py-8">Your Ghar Ka Bazar cart is empty.</p>';
+        } else {
+          container.innerHTML = cart.map(item => `
+            <div class="rounded bg-surface-secondary border border-outline p-3 flex items-center gap-3">
+              <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded object-cover bg-surface shrink-0">
+              <div class="flex-1 min-w-0">
+                <div class="font-title text-title-md text-on-surface truncate">${item.name}</div>
+                <div class="font-label text-label-md text-primary tabular-nums mt-0.5">${formatINR(item.price)}</div>
+                <div class="flex items-center gap-2 mt-2">
+                  <button type="button" data-qty-dec="${item.id}" class="w-6 h-6 rounded border border-outline bg-surface font-label text-label-md">-</button>
+                  <span class="font-label text-label-md tabular-nums">${item.qty}</span>
+                  <button type="button" data-qty-inc="${item.id}" class="w-6 h-6 rounded border border-outline bg-surface font-label text-label-md">+</button>
+                  <button type="button" data-remove="${item.id}" class="ml-auto font-label text-label-sm text-error">Remove</button>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+        const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+        const total = couponApplied ? Math.round(subtotal * 0.9) : subtotal;
+        document.getElementById('cart-subtotal').textContent = formatINR(subtotal);
+        document.getElementById('cart-total').textContent = formatINR(total);
+      }
+
+      function resetAllFilters() {
+        state = { query: '', category: 'all', maxPrice: 60000, brands: new Set(), minRating: 0, discount40: false, expressOnly: false, codOnly: false, sort: state.sort };
+        document.getElementById('marketplace-search').value = '';
+        document.querySelector('input[name="filter-category"][value="all"]').checked = true;
+        document.getElementById('price-range-slider').value = 60000;
+        document.getElementById('price-range-value').textContent = 'Up to ₹60,000';
+        document.querySelectorAll('.brand-checkbox').forEach(cb => cb.checked = false);
+        document.querySelector('input[name="filter-rating"][value="0"]').checked = true;
+        document.getElementById('filter-discount-40').checked = false;
+        document.getElementById('filter-express').checked = false;
+        document.getElementById('filter-cod').checked = false;
+        renderProducts();
+      }
+
+      // Filter & Sort Listeners
+      document.querySelectorAll('input[name="filter-category"]').forEach(r => {
+        r.addEventListener('change', (e) => { state.category = e.target.value; renderProducts(); });
+      });
+      document.getElementById('price-range-slider').addEventListener('input', (e) => {
+        state.maxPrice = Number(e.target.value);
+        document.getElementById('price-range-value').textContent = `Up to ${formatINR(state.maxPrice)}`;
+        renderProducts();
+      });
+      document.querySelectorAll('.brand-checkbox').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          if (e.target.checked) state.brands.add(e.target.value);
+          else state.brands.delete(e.target.value);
+          renderProducts();
+        });
+      });
+      document.querySelectorAll('input[name="filter-rating"]').forEach(r => {
+        r.addEventListener('change', (e) => { state.minRating = Number(e.target.value); renderProducts(); });
+      });
+      document.getElementById('filter-discount-40').addEventListener('change', (e) => { state.discount40 = e.target.checked; renderProducts(); });
+      document.getElementById('filter-express').addEventListener('change', (e) => { state.expressOnly = e.target.checked; renderProducts(); });
+      document.getElementById('filter-cod').addEventListener('change', (e) => { state.codOnly = e.target.checked; renderProducts(); });
+      document.getElementById('clear-all-filters').addEventListener('click', resetAllFilters);
+
+      document.getElementById('mobile-filter-toggle').addEventListener('click', () => {
+        document.getElementById('filters-sidebar').classList.toggle('hidden');
+      });
+
+      // Search Input
+      const searchInput = document.getElementById('marketplace-search');
+      const suggBox = document.getElementById('search-suggestions');
+      const suggList = document.getElementById('search-suggestions-list');
+      searchInput.addEventListener('input', () => {
+        state.query = searchInput.value.trim();
+        renderProducts();
+        if (!state.query) { suggBox.hidden = true; return; }
+        const matches = PRODUCTS.filter(p => `${p.name} ${p.brand}`.toLowerCase().includes(state.query.toLowerCase())).slice(0, 4);
+        suggList.innerHTML = matches.length
+          ? matches.map(m => `<button type="button" data-pick-query="${m.brand}" class="w-full text-left px-3 py-2 rounded hover:bg-surface-secondary flex items-center justify-between"><span class="font-body text-body-sm text-on-surface">${m.name}</span><span class="font-label text-label-sm text-primary tabular-nums">${formatINR(m.price)}</span></button>`).join('')
+          : '<div class="px-3 py-2 font-body text-body-sm text-on-surface-secondary">No matching suggestions.</div>';
+        suggBox.hidden = false;
+      });
+      document.addEventListener('click', (e) => {
+        const pick = e.target.closest('[data-pick-query]');
+        if (pick) {
+          searchInput.value = pick.getAttribute('data-pick-query');
+          state.query = searchInput.value;
+          suggBox.hidden = true;
+          renderProducts();
+        } else if (!e.target.closest('#marketplace-search') && !e.target.closest('#search-suggestions')) {
+          suggBox.hidden = true;
+        }
+      });
+
+      // Delegated clicks
+      document.addEventListener('click', (e) => {
+        const sortBtn = e.target.closest('.sort-btn');
+        if (sortBtn) {
+          state.sort = sortBtn.getAttribute('data-sort');
+          document.querySelectorAll('.sort-btn').forEach(b => {
+            b.className = b === sortBtn
+              ? 'sort-btn px-3 py-1.5 rounded-full bg-secondary-blue text-on-secondary-blue font-label text-label-md transition-colors duration-state-change'
+              : 'sort-btn px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary font-label text-label-md transition-colors duration-state-change';
+          });
+          renderProducts();
+        }
+
+        const catNav = e.target.closest('.cat-nav-btn');
+        if (catNav) {
+          state.category = catNav.getAttribute('data-cat');
+          const radio = document.querySelector(`input[name="filter-category"][value="${state.category}"]`);
+          if (radio) radio.checked = true;
+          document.querySelectorAll('.cat-nav-btn').forEach(b => {
+            b.className = b === catNav
+              ? 'cat-nav-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-blue text-on-secondary-blue font-label text-label-md transition-colors duration-state-change'
+              : 'cat-nav-btn shrink-0 px-3 py-1.5 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change';
+          });
+          renderProducts();
+        }
+
+        const chipBtn = e.target.closest('[data-remove-chip]');
+        if (chipBtn) {
+          const key = chipBtn.getAttribute('data-remove-chip');
+          if (key === 'query') { state.query = ''; searchInput.value = ''; }
+          else if (key === 'category') { state.category = 'all'; document.querySelector('input[name="filter-category"][value="all"]').checked = true; }
+          else if (key === 'price') { state.maxPrice = 60000; document.getElementById('price-range-slider').value = 60000; document.getElementById('price-range-value').textContent = 'Up to ₹60,000'; }
+          else if (key.startsWith('brand:')) {
+            const b = key.split(':')[1];
+            state.brands.delete(b);
+            const cb = document.querySelector(`.brand-checkbox[value="${b}"]`);
+            if (cb) cb.checked = false;
+          }
+          else if (key === 'rating') { state.minRating = 0; document.querySelector('input[name="filter-rating"][value="0"]').checked = true; }
+          else if (key === 'discount40') { state.discount40 = false; document.getElementById('filter-discount-40').checked = false; }
+          else if (key === 'express') { state.expressOnly = false; document.getElementById('filter-express').checked = false; }
+          else if (key === 'cod') { state.codOnly = false; document.getElementById('filter-cod').checked = false; }
+          renderProducts();
+        }
+
+        if (e.target.closest('#empty-reset-btn')) resetAllFilters();
+
+        const addBtn = e.target.closest('.add-cart-btn');
+        if (addBtn) {
+          const id = addBtn.getAttribute('data-add');
+          const prod = PRODUCTS.find(p => p.id === id);
+          const existing = cart.find(c => c.id === id);
+          if (existing) existing.qty += 1;
+          else cart.push({ ...prod, qty: 1 });
+          renderCart();
+          showToast(`Added "${prod.name}" to cart`);
+        }
+
+        const wishBtn = e.target.closest('.wish-btn');
+        if (wishBtn) {
+          const id = wishBtn.getAttribute('data-wish');
+          if (wishlist.has(id)) { wishlist.delete(id); showToast('Removed from Wishlist'); }
+          else { wishlist.add(id); showToast('Saved to Wishlist'); }
+          renderProducts();
+          renderCart();
+        }
+
+        const compCb = e.target.closest('.compare-checkbox');
+        if (compCb) {
+          const id = compCb.getAttribute('data-compare');
+          if (compCb.checked) {
+            if (compareIds.size >= 4) {
+              compCb.checked = false;
+              showToast('You can compare up to 4 products at a time');
+              return;
+            }
+            compareIds.add(id);
+          } else {
+            compareIds.delete(id);
+          }
+          updateCompareTray();
+        }
+
+        const dec = e.target.closest('[data-qty-dec]');
+        if (dec) {
+          const id = dec.getAttribute('data-qty-dec');
+          const item = cart.find(c => c.id === id);
+          if (item && item.qty > 1) item.qty -= 1;
+          else cart = cart.filter(c => c.id !== id);
+          renderCart();
+        }
+        const inc = e.target.closest('[data-qty-inc]');
+        if (inc) {
+          const id = inc.getAttribute('data-qty-inc');
+          const item = cart.find(c => c.id === id);
+          if (item) item.qty += 1;
+          renderCart();
+        }
+        const rem = e.target.closest('[data-remove]');
+        if (rem) {
+          const id = rem.getAttribute('data-remove');
+          cart = cart.filter(c => c.id !== id);
+          renderCart();
+        }
+      });
+
+      // Compare Modal
+      document.getElementById('clear-compare-btn').addEventListener('click', () => {
+        compareIds.clear();
+        updateCompareTray();
+        renderProducts();
+      });
+      document.getElementById('open-compare-modal').addEventListener('click', () => {
+        const items = PRODUCTS.filter(p => compareIds.has(p.id));
+        const tbl = document.getElementById('compare-table-container');
+        tbl.innerHTML = `
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline">
+                <th class="p-3 font-label text-label-md text-on-surface-secondary">Attribute</th>
+                ${items.map(i => `<th class="p-3 font-title text-title-md text-on-surface">${i.name}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline font-body text-body-sm">
+              <tr><td class="p-3 font-label text-on-surface-secondary">Price</td>${items.map(i => `<td class="p-3 font-headline text-title-lg text-primary tabular-nums">${formatINR(i.price)}</td>`).join('')}</tr>
+              <tr><td class="p-3 font-label text-on-surface-secondary">Brand</td>${items.map(i => `<td class="p-3">${i.brand}</td>`).join('')}</tr>
+              <tr><td class="p-3 font-label text-on-surface-secondary">Rating</td>${items.map(i => `<td class="p-3 tabular-nums">${i.rating} ★ (${i.reviews})</td>`).join('')}</tr>
+              <tr><td class="p-3 font-label text-on-surface-secondary">Specifications</td>${items.map(i => `<td class="p-3">${i.specs}</td>`).join('')}</tr>
+              <tr><td class="p-3 font-label text-on-surface-secondary">Warranty</td>${items.map(i => `<td class="p-3">${i.warranty}</td>`).join('')}</tr>
+              <tr><td class="p-3 font-label text-on-surface-secondary">Delivery</td>${items.map(i => `<td class="p-3">${i.delivery}</td>`).join('')}</tr>
+            </tbody>
+          </table>
+        `;
+        document.getElementById('compare-modal-backdrop').hidden = false;
+      });
+      document.getElementById('close-compare-modal').addEventListener('click', () => {
+        document.getElementById('compare-modal-backdrop').hidden = true;
+      });
+
+      // Cart Drawer & PIN Modal
+      document.getElementById('open-cart-btn').addEventListener('click', () => { document.getElementById('cart-drawer-backdrop').hidden = false; });
+      document.getElementById('close-cart-btn').addEventListener('click', () => { document.getElementById('cart-drawer-backdrop').hidden = true; });
+      document.getElementById('apply-coupon-btn').addEventListener('click', () => {
+        if (document.getElementById('coupon-input').value.trim().toUpperCase() === 'GHAR10') {
+          couponApplied = true;
+          const status = document.getElementById('coupon-status');
+          status.textContent = 'GHAR10 applied: 10% instant discount!';
+          status.hidden = false;
+          renderCart();
+        } else showToast('Try coupon code GHAR10');
+      });
+      document.getElementById('open-pin-modal').addEventListener('click', () => { document.getElementById('pin-modal-backdrop').hidden = false; });
+      document.getElementById('close-pin-modal').addEventListener('click', () => { document.getElementById('pin-modal-backdrop').hidden = true; });
+      document.getElementById('save-pin-btn').addEventListener('click', () => {
+        const pin = document.getElementById('pin-input').value.trim();
+        if (/^[1-9][0-9]{5}$/.test(pin)) {
+          document.getElementById('header-pin-label').textContent = `${pin} • India`;
+          document.getElementById('pin-modal-backdrop').hidden = true;
+          showToast(`Delivery updated to PIN ${pin}`);
+        } else {
+          document.getElementById('pin-result').textContent = 'Please enter a valid 6-digit Indian PIN code.';
+        }
+      });
+
+      renderProducts();
+      renderCart();
+    })();
+  </script>
+
+
+</body></html>
